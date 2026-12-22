@@ -1,9 +1,12 @@
 import type { IconName } from '../types/icons'
+import { LINKS } from './links'
 import { IMAGES, PLACEHOLDER_IMAGES, imagePair } from './images'
 
 export const SITE = {
   name: 'Birthday Bundles',
   tagline: 'Every child deserves to be celebrated.',
+  heroSubtitle:
+    'Free homemade birthday cakes, gifts, and handwritten cards for kids and young adults in Atlanta-area shelters.',
   mission:
     'Birthday Bundles brings joy to children living in shelters through birthday celebrations, baked goods, and milestone gifts.',
   missionBlurb:
@@ -67,6 +70,7 @@ export const TESTIMONIALS = [
       'Birthday Bundles delivered celebration supplies to Covenant House Georgia, helping make a special day possible for the young people they serve.',
     name: 'Covenant House Georgia delivery',
     role: 'Community update',
+    alt: 'A box of twelve cupcakes with cream frosting and rainbow sprinkles',
     ...imagePair(IMAGES.testimonials[0], PLACEHOLDER_IMAGES.testimonials[0]),
   },
   {
@@ -74,6 +78,7 @@ export const TESTIMONIALS = [
       'Birthday Bundles is officially recognized as a 501(c)(3), so donations are tax deductible.',
     name: 'Official nonprofit milestone',
     role: 'Community update',
+    alt: 'Round sugar cookies cooling on parchment paper',
     ...imagePair(IMAGES.testimonials[1], PLACEHOLDER_IMAGES.testimonials[1]),
   },
   {
@@ -81,7 +86,21 @@ export const TESTIMONIALS = [
       'An in-kind KitchenAid donation helps Birthday Bundles prepare more baked goods for celebrations.',
     name: 'A gift to the kitchen',
     role: 'Community update',
+    alt: 'A full tray of freshly baked golden cookies',
     ...imagePair(IMAGES.testimonials[2], PLACEHOLDER_IMAGES.testimonials[2]),
+  },
+] as const
+
+export const PRESS = [
+  {
+    outlet: 'CBS News Atlanta',
+    title: 'Alpharetta teen turns love of baking into birthday celebrations for families in need',
+    href: LINKS.cbsArticle,
+  },
+  {
+    outlet: 'SaportaReport',
+    title: 'Georgia’s children are going hungry, and cake can’t fix it',
+    href: LINKS.saportaArticle,
   },
 ] as const
 
@@ -170,11 +189,29 @@ export const TEAM_MEMBERS = [
     bio: '',
     ...imagePair(IMAGES.team[1], PLACEHOLDER_IMAGES.team[1]),
   },
+  {
+    name: 'Aarav Gautam',
+    role: 'Content Strategist',
+    bio: '',
+    ...imagePair(IMAGES.team[2], PLACEHOLDER_IMAGES.team[2]),
+  },
+] as const
+
+/** Same order as IMAGES.gallery in images.ts. */
+const GALLERY_TEXT = [
+  { caption: 'A red velvet cake, boxed for delivery', alt: 'A homemade cake with cream frosting and red velvet crumbs in an open bakery box' },
+  { caption: 'Frosting the cupcakes', alt: 'Pale green frosting being piped onto a tray of chocolate cupcakes' },
+  { caption: 'Cookies in the oven', alt: 'Two trays of cookies baking in a home oven' },
+  { caption: 'Writing cards by hand', alt: 'A volunteer writing a card at a table beside a crate of boxed treats' },
+  { caption: 'A dozen chocolate cupcakes', alt: 'Twelve chocolate cupcakes with swirled chocolate frosting in a white box' },
+  { caption: 'Boxed and ready to go', alt: 'White treat boxes with floral cards packed in a green crate for delivery' },
+  { caption: 'An Easter bundle in progress', alt: 'Frosted cupcakes, treat boxes, and “Happy Easter” cards laid out on a table' },
+  { caption: 'Cards, freshly printed', alt: 'A hand holding a floral “Happy Easter” card outside a FedEx Office store' },
 ] as const
 
 export const GALLERY_IMAGES = IMAGES.gallery.map((src, i) => ({
   ...imagePair(src, PLACEHOLDER_IMAGES.gallery[i]),
-  alt: `Birthday Bundles community photo ${i + 1}`,
+  ...GALLERY_TEXT[i],
 }))
 
 export const CONTACT_INFO = {

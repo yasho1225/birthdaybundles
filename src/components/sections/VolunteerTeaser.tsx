@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { LINKS } from '../../config/links'
-import { appendUtmToUrl } from '../../utils/utm'
+import { useTrackedUrl } from '../../hooks/useTrackedUrl'
 import { VOLUNTEER_ROLES } from '../../config/content'
 import { Button } from '../ui/Button'
 import { Icon } from '../ui/Icon'
@@ -16,6 +16,7 @@ const TEASER_IMAGES = [
 ] as const
 
 export function VolunteerTeaser() {
+  const trackedUrl = useTrackedUrl()
   return (
     <section aria-labelledby="volunteer-teaser-heading" className="section-padding bg-surface">
       <div className="section-container-wide">
@@ -55,7 +56,7 @@ export function VolunteerTeaser() {
                   </div>
                   <Button
                     as="a"
-                    href={appendUtmToUrl(LINKS[role.linkKey])}
+                    href={trackedUrl(LINKS[role.linkKey])}
                     target="_blank"
                     rel="noopener noreferrer"
                     variant={index === 0 ? 'secondary' : 'primary'}

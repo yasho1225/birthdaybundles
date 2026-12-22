@@ -1,0 +1,150 @@
+{
+  "aarav": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "cake-boxed": {
+    "width": 768,
+    "height": 1024,
+    "widths": [
+      480
+    ]
+  },
+  "cake-stand": {
+    "width": 768,
+    "height": 1024,
+    "widths": [
+      480
+    ]
+  },
+  "chocolate-cupcakes": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "gallery-1": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "gallery-2": {
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "gallery-3": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "gallery-4": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "gallery-5": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "gallery-6": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "hero-celebration": {
+    "width": 1568,
+    "height": 1003,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "kitchen-filming": {
+    "width": 1448,
+    "height": 1086,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "reyha": {
+    "width": 760,
+    "height": 1036,
+    "widths": [
+      480
+    ]
+  },
+  "saira": {
+    "width": 760,
+    "height": 1036,
+    "widths": [
+      480
+    ]
+  },
+  "testimonial-1": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "testimonial-2": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "testimonial-3": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "volunteer-baking": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "volunteer-packing": {
+    "width": 1600,
+    "height": 2133,
+    "widths": [
+      480,
+      960
+    ]
+  }
+}

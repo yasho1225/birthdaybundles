@@ -107,15 +107,7 @@ export function Request() {
               title="Birthday Bundles Information Form"
               aria-describedby="request-form-sign-in request-form-help"
               loading="lazy"
-            >
-              <p>
-                The request form is available at{' '}
-                <a href={LINKS.bundleRequestForm} target="_blank" rel="noopener noreferrer">
-                  the secure Birthday Bundles request form
-                </a>
-                .
-              </p>
-            </iframe>
+            />
           </ScrollReveal>
         </div>
       </section>
