@@ -1,7 +1,4 @@
 import {
-  ABOUT_VALUES,
-  BUNDLE_ITEMS,
-  NAV_ITEMS,
   ORIGIN_STORY,
   REQUEST_SERVICES,
   SITE,
@@ -26,21 +23,10 @@ export const SEARCH_INDEX: SearchResult[] = [
     category: 'Page',
   },
   { title: 'Donate', excerpt: SITE.trustCopy, path: '/donate', category: 'Page' },
-  { title: 'Volunteer & Bake', excerpt: 'Join our community of volunteers and bakers.', path: '/volunteer', category: 'Page' },
+  { title: 'Volunteer & Bake', excerpt: 'Bake, pack boxes or help with deliveries.', path: '/volunteer', category: 'Page' },
   { title: 'Our Story', excerpt: SITE.missionBlurb, path: '/about', category: 'Page' },
-  { title: 'Contact', excerpt: 'Get in touch with Birthday Bundles.', path: '/contact', category: 'Page' },
-  ...NAV_ITEMS.filter((item) => item.path !== '/request').map((item) => ({
-    title: item.label,
-    excerpt: `Navigate to ${item.label}`,
-    path: item.path,
-    category: 'Navigation',
-  })),
-  ...BUNDLE_ITEMS.map((item) => ({
-    title: item.label,
-    excerpt: item.description,
-    path: '/request',
-    category: 'Bundle',
-  })),
+  { title: 'Contact', excerpt: 'Email, phone and Instagram.', path: '/contact', category: 'Page' },
+  { title: 'What’s in a bundle', excerpt: 'A homemade cake or cupcakes, a small gift, decorations, party supplies and a handwritten card.', path: '/', category: 'Bundle' },
   ...REQUEST_SERVICES.map((service) => ({
     title: service.title,
     excerpt: service.description,
@@ -58,12 +44,6 @@ export const SEARCH_INDEX: SearchResult[] = [
     excerpt: item.answer,
     path: '/volunteer',
     category: 'FAQ',
-  })),
-  ...ABOUT_VALUES.map((value) => ({
-    title: value.title,
-    excerpt: value.description,
-    path: '/about',
-    category: 'Values',
   })),
   ...ORIGIN_STORY.map((section) => ({
     title: section.title,

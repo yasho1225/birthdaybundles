@@ -38,26 +38,26 @@ export function Header() {
       </a>
 
       <header
-        className={`birthday-nav sticky top-0 z-50 transition-all duration-300 ease-out ${
+        className={`sticky top-0 z-50 transition-colors duration-200 ${
           scrolled
-            ? 'border-b border-ink/6 bg-cream/90 shadow-header backdrop-blur-lg dark:border-white/10'
-            : 'bg-cream/80 backdrop-blur-sm'
+            ? 'border-b border-ink/10 bg-cream dark:border-white/10'
+            : 'border-b border-transparent bg-cream'
         }`}
       >
         <div className="section-container-wide flex items-center justify-between gap-3 py-3 sm:py-4">
           <Logo variant="compact" theme={theme === 'dark' ? 'dark' : 'light'} />
 
-          <nav className="birthday-nav-links hidden items-center gap-1 xl:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
             {NAV_ITEMS.filter((item) => item.path !== '/request').map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 end={item.path === '/'}
                 className={({ isActive }) =>
-                  `whitespace-nowrap rounded-ui px-3 py-2 font-heading text-sm font-medium transition-colors duration-200 ease-out focus-ring lg:px-4 ${
+                  `whitespace-nowrap border-b-2 px-3 py-2 font-heading text-[0.9375rem] font-medium transition-colors duration-150 ease-out focus-ring ${
                     isActive
-                      ? 'bg-primary/8 text-primary-fg'
-                      : 'text-muted hover:bg-ink/5 hover:text-ink'
+                      ? 'border-primary text-ink'
+                      : 'border-transparent text-muted hover:border-ink/20 hover:text-ink'
                   }`
                 }
               >
@@ -96,7 +96,7 @@ export function Header() {
             <ThemeToggle />
 
             <Button as={NavLink} to="/request" size="sm" className="!hidden xl:!inline-flex">
-              Request a Bundle
+              Request a bundle
             </Button>
 
             <button

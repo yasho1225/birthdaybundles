@@ -15,9 +15,7 @@ function InstagramIcon() {
 
 export function Footer() {
   return (
-    <footer className="birthday-footer relative overflow-hidden bg-inverse text-on-dark no-print">
-      <div className="absolute inset-0 bg-warm-glow opacity-30" aria-hidden="true" />
-
+    <footer className="bg-inverse text-on-dark no-print">
       <div className="section-container-wide relative py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">

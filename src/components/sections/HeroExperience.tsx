@@ -1,61 +1,41 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE } from '../../config/content'
 import { IMAGES, PLACEHOLDER_IMAGES } from '../../config/images'
-import { useGSAP, gsap } from '../../motion/gsap'
-import { Magnetic } from '../bits/Magnetic'
 import { Button } from '../ui/Button'
-import { Icon } from '../ui/Icon'
 import { OptimizedImage } from '../ui/OptimizedImage'
 
 export function HeroExperience() {
-  const root = useRef<HTMLElement>(null)
-
-  useGSAP(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
-    intro
-      .from('.hero-line-inner', { yPercent: 112, rotate: 1.2, duration: 0.95, stagger: 0.1 })
-      .from('.hero-kicker, .hero-detail, .hero-actions, .hero-trust', { y: 20, autoAlpha: 0, duration: 0.58, stagger: 0.08 }, '-=.58')
-      .from('.hero-media', { clipPath: 'inset(8% 10% 8% 8%)', scale: 0.96, duration: 1.1 }, '-=.98')
-      .from('.hero-media-note', { y: 42, rotate: 7, autoAlpha: 0, duration: 0.62 }, '-=.48')
-
-    const mm = gsap.matchMedia()
-    mm.add('(min-width: 900px)', () => {
-      gsap.fromTo(
-        '.hero-media > img',
-        { scale: 1.015 },
-        { scale: 1.08, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.8 } },
-      )
-    })
-    return () => mm.revert()
-  }, { scope: root })
-
   return (
-    <section ref={root} aria-labelledby="hero-heading" className="birthday-hero">
-      <div className="hero-grid section-container-wide">
-        <div className="hero-copy-layer">
-          <p className="hero-kicker">Our mission: {SITE.mission}</p>
-          <h1 id="hero-heading" className="hero-title">
-            <span className="hero-line"><span className="hero-line-inner">Make a birthday</span></span>
-            <span className="hero-line"><span className="hero-line-inner">feel <em>remembered.</em></span></span>
+    <section aria-labelledby="hero-heading" className="hero">
+      <div className="hero-inner section-container-wide">
+        <div className="hero-text">
+          <h1 id="hero-heading">
+            Make a birthday <span>feel <em>remembered.</em></span>
           </h1>
-          <p className="hero-detail">{SITE.heroSubtitle}</p>
-          <div className="hero-actions">
-            <Magnetic><Button as={Link} to="/request" size="lg">Request a free bundle <Icon name="arrow-right" size={18} /></Button></Magnetic>
-            <Button as={Link} to="/donate" variant="white" size="lg">Support a birthday</Button>
+          <p>{SITE.heroSubtitle}</p>
+          <div className="hero-cta">
+            <Button as={Link} to="/request" size="lg" variant="accent">Request a free bundle</Button>
+            <Link to="/donate" className="text-link">or support a birthday</Link>
           </div>
-          <p className="hero-trust"><span aria-hidden="true">✓</span>{SITE.missionBlurb}</p>
         </div>
 
-        <figure className="hero-media">
-          <OptimizedImage src={IMAGES.hero} fallback={PLACEHOLDER_IMAGES.hero} alt="Volunteers arranging a birthday cake, decorations, a gift, and party supplies" loading="eager" fetchPriority="high" />
-          <div className="hero-media-wash" aria-hidden="true" />
-          <figcaption className="hero-media-note">
-            <span>Prepared by volunteers</span>
-            <strong>Packed for one child,<br />with their day in mind.</strong>
-          </figcaption>
+        <figure className="hero-photos">
+          <OptimizedImage
+            src={IMAGES.hero.main}
+            fallback={PLACEHOLDER_IMAGES.hero}
+            alt="A homemade red velvet cake with cream frosting on a wooden cake stand"
+            sizes="(min-width: 900px) 34vw, 80vw"
+            loading="eager"
+            fetchPriority="high"
+          />
+          <OptimizedImage
+            src={IMAGES.hero.detail}
+            fallback={PLACEHOLDER_IMAGES.hero}
+            alt="Cupcakes, treat boxes and “Happy Easter” cards spread across a table"
+            sizes="(min-width: 900px) 17vw, 40vw"
+            loading="eager"
+          />
+          <figcaption>A red velvet cake, and an Easter bundle halfway through packing.</figcaption>
         </figure>
       </div>
     </section>
