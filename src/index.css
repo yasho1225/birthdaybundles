@@ -1514,3 +1514,33 @@
   .carousel-meta p { min-height: 4rem; }
 }
 .celebration-message { width: max-content; min-width: 12rem; max-width: 16rem; }
+
+/* Mission and story */
+.page-story-eyebrow { margin: 0 0 .8rem; color: #302018; font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.proof-statement > p:last-child { font-size: clamp(1.08rem, 1.4vw, 1.25rem); }
+.proof-stat:last-child { grid-column: auto; }
+.proof-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.proof-grid .proof-stat { grid-column: span 2; }
+.proof-grid .proof-stat:first-child { grid-column: 1 / -1; }
+.proof-grid .proof-stat:not(:first-child) span { font-size: clamp(1.25rem, 1.75vw, 1.75rem); white-space: nowrap; }
+.founder-story { padding: 0 0 var(--section-y); background: var(--color-cream); color: var(--color-ink); }
+.founder-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.founder-layout figure { margin: 0; }
+.founder-layout figure img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 14%; }
+.founder-layout figcaption { padding-top: .8rem; font-size: .95rem; }
+.founder-layout figcaption strong, .founder-layout figcaption span { display: block; }
+.founder-layout figcaption span { color: var(--color-muted); }
+.founder-layout h2 { max-width: 18ch; margin: .8rem 0 1.2rem; font: 400 var(--h2-size)/1.1 var(--font-heading); }
+.founder-layout h2 + p { max-width: 40rem; margin: 0 0 2rem; color: var(--color-muted); font-size: clamp(1.08rem, 1.4vw, 1.25rem); line-height: 1.65; }
+.origin-quote h2 { max-width: 15ch; font: 400 var(--h2-size)/1.1 var(--font-heading); margin: .6rem 0 1.5rem; }
+.origin-quote figure { max-width: 19rem; margin: 0; }
+.origin-quote figure img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; }
+.origin-quote figcaption { padding-top: .6rem; color: var(--color-muted); font-size: .9rem; }
+@media (max-width: 899px) {
+  .founder-layout { grid-template-columns: 1fr; }
+  .founder-layout figure { max-width: 24rem; }
+}
+@media (max-width: 560px) {
+  .proof-grid .proof-stat { grid-column: span 3; }
+  .proof-grid .proof-stat:last-child { grid-column: 1 / -1; }
+}

@@ -36,10 +36,9 @@
       }
     </script>
     <script>
-      // Apply the saved or system theme before the page paints. See ThemeContext.tsx.
+      // Light is the default; apply a saved dark choice before the page paints. See ThemeContext.tsx.
       try {
-        var theme = localStorage.getItem('bb-theme')
-        if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+        if (localStorage.getItem('bb-theme') === 'dark') {
           document.documentElement.classList.add('dark')
           document.documentElement.style.colorScheme = 'dark'
         }

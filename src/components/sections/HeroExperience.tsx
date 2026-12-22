@@ -36,7 +36,7 @@ export function HeroExperience() {
     <section ref={root} aria-labelledby="hero-heading" className="birthday-hero">
       <div className="hero-grid section-container-wide">
         <div className="hero-copy-layer">
-          <p className="hero-kicker">One thoughtful box. One child fully celebrated.</p>
+          <p className="hero-kicker">Our mission: {SITE.mission}</p>
           <h1 id="hero-heading" className="hero-title">
             <span className="hero-line"><span className="hero-line-inner">Make a birthday</span></span>
             <span className="hero-line"><span className="hero-line-inner">feel <em>remembered.</em></span></span>

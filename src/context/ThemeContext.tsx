@@ -15,21 +15,13 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 const listeners = new Set<() => void>()
 
 function subscribe(listener: () => void) {
-  const media = window.matchMedia('(prefers-color-scheme: dark)')
   listeners.add(listener)
-  media.addEventListener('change', listener)
-  return () => {
-    listeners.delete(listener)
-    media.removeEventListener('change', listener)
-  }
+  return () => listeners.delete(listener)
 }
 
-/** The visitor's own choice wins; otherwise follow their system setting. */
+/** Light by default, whatever the system setting. Dark only when the visitor picks it. */
 function getTheme(): Theme {
-  const stored = localStorage.getItem(STORAGE_KEY)
-  if (stored === 'light' || stored === 'dark') return stored
-
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light'
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

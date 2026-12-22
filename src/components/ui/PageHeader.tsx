@@ -2,11 +2,12 @@ import { ScrollReveal } from './ScrollReveal'
 
 type PageHeaderProps = {
   title: string
+  eyebrow?: string
   subtitle?: string
   children?: React.ReactNode
 }
 
-export function PageHeader({ title, subtitle, children }: PageHeaderProps) {
+export function PageHeader({ title, eyebrow, subtitle, children }: PageHeaderProps) {
   return (
     <header className="page-story-header">
       <div className="page-story-orbit" aria-hidden="true" />
@@ -14,6 +15,7 @@ export function PageHeader({ title, subtitle, children }: PageHeaderProps) {
         <ScrollReveal>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-8">
+              {eyebrow && <p className="page-story-eyebrow">{eyebrow}</p>}
               <h1 className="page-story-title">{title}</h1>
             </div>
             {subtitle && (
