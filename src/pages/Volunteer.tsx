@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { VOLUNTEER_FAQ, VOLUNTEER_ROLES } from '../config/content'
 import { LINKS } from '../config/links'
 import { IMAGES, PLACEHOLDER_IMAGES } from '../config/images'
-import { appendUtmToUrl } from '../utils/utm'
+import { useTrackedUrl } from '../hooks/useTrackedUrl'
 import { PageHeader } from '../components/ui/PageHeader'
 import { OptimizedImage } from '../components/ui/OptimizedImage'
 import { Icon } from '../components/ui/Icon'
@@ -10,6 +10,7 @@ import { Button } from '../components/ui/Button'
 import { SpotlightCard } from '../components/bits/SpotlightCard'
 
 export function Volunteer() {
+  const trackedUrl = useTrackedUrl()
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   return (
@@ -25,14 +26,14 @@ export function Volunteer() {
             <OptimizedImage
               src={IMAGES.volunteer.packing}
               fallback={PLACEHOLDER_IMAGES.volunteer.packing}
-              alt="Volunteers packing birthday bundles together"
+              alt="Cake batter being whisked in a mixing bowl, surrounded by baking supplies"
             />
           </div>
           <div className="volunteer-photo-side">
             <OptimizedImage
               src={IMAGES.volunteer.baking}
               fallback={PLACEHOLDER_IMAGES.volunteer.baking}
-              alt="A volunteer preparing a birthday cake"
+              alt="A bakery box filled with twelve frosted cupcakes"
             />
             <span>Care becomes celebration.</span>
           </div>
@@ -52,7 +53,7 @@ export function Volunteer() {
               </span>
               <h3>{role.title}</h3>
               <p>{role.description}</p>
-              <a href={appendUtmToUrl(LINKS.volunteerForm)} target="_blank" rel="noopener noreferrer">
+              <a href={trackedUrl(LINKS.volunteerForm)} target="_blank" rel="noopener noreferrer">
                 {role.cta}<Icon name="external" size={16} />
               </a>
             </SpotlightCard>
@@ -85,7 +86,7 @@ export function Volunteer() {
             </p>
             <Button
               as="a"
-              href={appendUtmToUrl(LINKS.volunteerForm)}
+              href={trackedUrl(LINKS.volunteerForm)}
               target="_blank"
               rel="noopener noreferrer"
               variant="outline"
@@ -102,7 +103,7 @@ export function Volunteer() {
             />
             <p>
               Can&apos;t see the form?{' '}
-              <a href={appendUtmToUrl(LINKS.volunteerForm)} target="_blank" rel="noopener noreferrer">
+              <a href={trackedUrl(LINKS.volunteerForm)} target="_blank" rel="noopener noreferrer">
                 Open it in a new tab <Icon name="external" size={14} />
               </a>
             </p>

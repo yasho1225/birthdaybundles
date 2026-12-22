@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom'
 import { HOW_IT_WORKS, IMPACT_STATS, VOLUNTEER_ROLES } from '../config/content'
 import { LINKS } from '../config/links'
 import { IMAGES } from '../config/images'
-import { appendUtmToUrl } from '../utils/utm'
+import { useTrackedUrl } from '../hooks/useTrackedUrl'
 import { useGSAP, gsap } from '../motion/gsap'
 import { HeroExperience } from '../components/sections/HeroExperience'
 import { BundleAssembly } from '../components/sections/BundleAssembly'
+import { PressStrip } from '../components/sections/PressStrip'
 import { EditorialCarousel } from '../components/bits/EditorialCarousel'
 import { CountUp } from '../components/bits/CountUp'
 import { SpotlightCard } from '../components/bits/SpotlightCard'
@@ -16,6 +17,7 @@ import { Icon } from '../components/ui/Icon'
 import { OptimizedImage } from '../components/ui/OptimizedImage'
 
 export function Home() {
+  const trackedUrl = useTrackedUrl()
   const root = useRef<HTMLDivElement>(null)
 
   useGSAP(() => {
@@ -87,12 +89,14 @@ export function Home() {
         </div>
       </section>
 
+      <PressStrip />
+
       <BundleAssembly />
 
       <section className="human-outcome" aria-labelledby="outcome-heading">
         <div className="section-container-wide outcome-layout">
           <figure className="outcome-image">
-            <OptimizedImage src={IMAGES.gallery[0]} fallback="/images/placeholders/gallery-2.svg" alt="A volunteer holding a handwritten celebration card before a community delivery" />
+            <OptimizedImage src={IMAGES.story} fallback="/images/placeholders/gallery-2.svg" alt="A homemade red velvet cake with cream frosting on a wooden cake stand" />
             <figcaption className="outcome-caption">The box is the object. Feeling remembered is the outcome.</figcaption>
           </figure>
           <div className="outcome-copy">
@@ -150,7 +154,7 @@ export function Home() {
               <p>{VOLUNTEER_ROLES[0].description}</p>
               <h3>Bring your time, care, or cake.</h3>
               <div className="action-links">
-                <a href={appendUtmToUrl(LINKS.volunteerForm)} target="_blank" rel="noreferrer">Volunteer with us <Icon name="external" size={16} /></a>
+                <a href={trackedUrl(LINKS.volunteerForm)} target="_blank" rel="noreferrer">Volunteer with us <Icon name="external" size={16} /></a>
                 <Link to="/donate">Support a birthday <Icon name="arrow-right" size={16} /></Link>
               </div>
             </SpotlightCard>

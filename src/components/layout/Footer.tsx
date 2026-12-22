@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
-import { LAST_UPDATED } from '../../config/site'
 import { LINKS } from '../../config/links'
-import { SITE } from '../../config/content'
+import { CONTACT_INFO, SITE } from '../../config/content'
 import { Button } from '../ui/Button'
 import { ExternalLink } from '../ui/ExternalLink'
 import { Logo } from '../ui/Logo'
@@ -15,8 +14,6 @@ function InstagramIcon() {
 }
 
 export function Footer() {
-  const year = new Date().getFullYear()
-
   return (
     <footer className="birthday-footer relative overflow-hidden bg-inverse text-on-dark no-print">
       <div className="absolute inset-0 bg-warm-glow opacity-30" aria-hidden="true" />
@@ -87,11 +84,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="font-body text-sm text-on-dark-muted">
-            &copy; {year} Birthday Bundles. All rights reserved.
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 md:flex-row md:items-center">
+          <p className="shrink-0 font-body text-sm text-on-dark-muted">
+            &copy; {__BUILD_YEAR__} Birthday Bundles. All rights reserved.
           </p>
-          <p className="font-body text-sm text-on-dark-muted">Last updated {LAST_UPDATED}</p>
+          <p className="font-body text-sm text-on-dark-muted">
+            Birthday Bundles Inc. is a 501(c)(3) nonprofit; donations are tax-deductible. EIN{' '}
+            <span className="whitespace-nowrap">{CONTACT_INFO.charityId}</span>.
+          </p>
         </div>
       </div>
     </footer>

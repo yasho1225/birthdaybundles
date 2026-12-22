@@ -10,10 +10,10 @@ export function EditorialCarousel() {
 
   return (
     <div className="editorial-carousel" aria-roledescription="carousel" aria-label="Community updates from Birthday Bundles">
-      <div className="carousel-portraits" aria-hidden="true">
+      <div className="carousel-portraits">
         {TESTIMONIALS.map((item, index) => (
           <span key={item.name} className={index === active ? 'is-active' : ''}>
-            <OptimizedImage src={item.src} fallback={item.fallback} alt="" />
+            <OptimizedImage src={item.src} fallback={item.fallback} alt={item.alt} sizes="48px" />
           </span>
         ))}
       </div>

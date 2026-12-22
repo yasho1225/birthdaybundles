@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react'
 
 type Theme = 'light' | 'dark'
 
@@ -12,9 +12,20 @@ const STORAGE_KEY = 'bb-theme'
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
-function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light'
+const listeners = new Set<() => void>()
 
+function subscribe(listener: () => void) {
+  const media = window.matchMedia('(prefers-color-scheme: dark)')
+  listeners.add(listener)
+  media.addEventListener('change', listener)
+  return () => {
+    listeners.delete(listener)
+    media.removeEventListener('change', listener)
+  }
+}
+
+/** The visitor's own choice wins; otherwise follow their system setting. */
+function getTheme(): Theme {
   const stored = localStorage.getItem(STORAGE_KEY)
   if (stored === 'light' || stored === 'dark') return stored
 
@@ -22,34 +33,24 @@ function getInitialTheme(): Theme {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getInitialTheme)
+  // Pages are prerendered in the light theme, so hydration has to start from it too.
+  const theme = useSyncExternalStore<Theme>(subscribe, getTheme, () => 'light')
 
-  const applyTheme = useCallback((next: Theme) => {
-    document.documentElement.classList.toggle('dark', next === 'dark')
-    document.documentElement.style.colorScheme = next
+  useEffect(() => {
+    // Read the real theme: during hydration `theme` is briefly the prerendered one.
+    const current = getTheme()
+    document.documentElement.classList.toggle('dark', current === 'dark')
+    document.documentElement.style.colorScheme = current
+  }, [theme])
+
+  const setTheme = useCallback((next: Theme) => {
     localStorage.setItem(STORAGE_KEY, next)
+    listeners.forEach((listener) => listener())
   }, [])
-
-  useEffect(() => {
-    applyTheme(theme)
-  }, [theme, applyTheme])
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const handler = (event: MediaQueryListEvent) => {
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        setThemeState(event.matches ? 'dark' : 'light')
-      }
-    }
-    media.addEventListener('change', handler)
-    return () => media.removeEventListener('change', handler)
-  }, [])
-
-  const setTheme = useCallback((next: Theme) => setThemeState(next), [])
 
   const toggleTheme = useCallback(() => {
-    setThemeState((current) => (current === 'dark' ? 'light' : 'dark'))
-  }, [])
+    setTheme(getTheme() === 'dark' ? 'light' : 'dark')
+  }, [setTheme])
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>

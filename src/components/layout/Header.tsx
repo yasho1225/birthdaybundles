@@ -56,7 +56,7 @@ export function Header() {
                 className={({ isActive }) =>
                   `rounded-ui px-3 py-2 font-heading text-sm font-medium transition-colors duration-200 ease-out focus-ring lg:px-4 ${
                     isActive
-                      ? 'bg-primary/8 text-primary'
+                      ? 'bg-primary/8 text-primary-fg'
                       : 'text-muted hover:bg-ink/5 hover:text-ink'
                   }`
                 }

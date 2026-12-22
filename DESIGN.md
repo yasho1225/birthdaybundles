@@ -12,7 +12,7 @@ Persuade — earn trust and drive donate / volunteer action.
 
 ## Typography
 
-- **Display / headings:** Fraunces (optical, warm serif)
+- **Display / headings:** Anton (single weight; never faux-bold or tighten it)
 - **Body / UI:** Outfit (friendly geometric humanist)
 - **Quotes:** Fraunces italic
 - No uppercase display shouting. Sentence case headings.
@@ -24,12 +24,12 @@ Keep brand palette, use with intention:
 | Token | Use |
 |-------|-----|
 | Primary `#D5326B` | Primary CTAs, emphasis |
-| Secondary `#198989` | Trust, links, secondary actions |
+| Secondary `#1989B9` | Trust, links, secondary actions |
 | Accent `#EAA21C` | Highlights on dark surfaces |
 | Cream `#FEF2E4` | Page canvas |
 | Ink `#1A1A1A` | Text |
 
-Color moves in deliberate chapters: cream for reflection, teal for community and trust, yellow for assembly and participation, and deep ink for the final evening-celebration CTA.
+Color moves in deliberate chapters: cream for reflection, blue for community and trust, yellow for assembly and participation, and deep ink for the final evening-celebration CTA.
 
 ## Layout
 
