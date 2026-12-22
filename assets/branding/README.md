@@ -1,5 +1,8 @@
 # Branding Assets
 
-Place logo files and brand reference materials here (SVG, PNG, PDF from brand guide).
+`Bday_Logo.png` is the official logo. These files are made from it:
 
-The site uses an inline SVG logo in `src/components/ui/Logo.tsx`. Replace or reference files here when official logo assets are available.
+- `public/images/logo-mark.webp` — header and footer
+- `public/images/logo.png` — search engines
+- `public/images/og-image.jpg` — link previews
+- `public/favicon.ico`, `public/favicon.png`, `public/apple-touch-icon.png` — browser and home-screen icons

@@ -2,19 +2,55 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Birthday Bundles delivers complete birthday party kits to families in need. Every kid deserves a birthday to remember."
-    />
+    <!-- Title, description, canonical and og: values below are the homepage's.
+         The build swaps in each page's own values from src/config/seo.ts. -->
+    <title>Birthday Bundles — Every Kid Deserves a Birthday to Remember</title>
+    <meta name="description" content="Youth-led 501(c)(3) delivering free homemade birthday cakes, gifts, and handwritten cards to kids and young adults experiencing homelessness, through Atlanta-area shelters." />
+    <link rel="canonical" href="https://birthdaybundles.org/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Birthday Bundles" />
+    <meta property="og:url" content="https://birthdaybundles.org/" />
+    <meta property="og:title" content="Birthday Bundles — Every Kid Deserves a Birthday to Remember" />
+    <meta property="og:description" content="Youth-led 501(c)(3) delivering free homemade birthday cakes, gifts, and handwritten cards to kids and young adults experiencing homelessness, through Atlanta-area shelters." />
+    <meta property="og:image" content="https://birthdaybundles.org/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        "name": "Birthday Bundles",
+        "legalName": "Birthday Bundles Inc.",
+        "url": "https://birthdaybundles.org/",
+        "logo": "https://birthdaybundles.org/images/logo.png",
+        "description": "Youth-led 501(c)(3) delivering free homemade birthday cakes, gifts, and handwritten cards to kids and young adults experiencing homelessness, through Atlanta-area shelters.",
+        "nonprofitStatus": "Nonprofit501c3",
+        "taxID": "41-4325837",
+        "areaServed": "Atlanta metro area, Georgia",
+        "sameAs": ["https://instagram.com/birthday.bundles.initiative"]
+      }
+    </script>
+    <script>
+      // Apply the saved or system theme before the page paints. See ThemeContext.tsx.
+      try {
+        var theme = localStorage.getItem('bb-theme')
+        if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark')
+          document.documentElement.style.colorScheme = 'dark'
+        }
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Outfit:wght@400..800&display=swap"
       rel="stylesheet"
     />
-    <title>Birthday Bundles — Every Kid Deserves a Birthday to Remember</title>
   </head>
   <body>
     <div id="root"></div>

@@ -7,8 +7,9 @@ export default {
     extend: {
       colors: {
         primary: '#D5326B',
-        secondary: '#198989',
+        secondary: '#1989B9',
         accent: '#EAA21C',
+        'primary-fg': 'var(--color-primary-fg)',
         cream: 'var(--color-cream)',
         ink: 'var(--color-ink)',
         surface: 'var(--color-surface)',
@@ -21,16 +22,16 @@ export default {
         'on-dark-muted': 'var(--color-on-dark-muted)',
       },
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
+        display: ['Anton', 'Impact', 'Arial Narrow', 'sans-serif'],
         heading: ['Outfit', 'system-ui', 'sans-serif'],
         body: ['Outfit', 'system-ui', 'sans-serif'],
         quote: ['Fraunces', 'Georgia', 'serif'],
       },
       fontSize: {
-        'display-sm': ['clamp(2rem,4.5vw,2.75rem)', { lineHeight: '1.12', letterSpacing: '-0.02em' }],
-        'display-md': ['clamp(2.5rem,5.5vw,3.5rem)', { lineHeight: '1.08', letterSpacing: '-0.025em' }],
-        'display-lg': ['clamp(3rem,7vw,4.75rem)', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
-        'display-xl': ['clamp(3.25rem,8vw,5.5rem)', { lineHeight: '1.02', letterSpacing: '-0.035em' }],
+        'display-sm': ['clamp(2rem,4.5vw,2.75rem)', { lineHeight: '1.12', letterSpacing: '0' }],
+        'display-md': ['clamp(2.5rem,5.5vw,3.5rem)', { lineHeight: '1.08', letterSpacing: '0' }],
+        'display-lg': ['clamp(3rem,7vw,4.75rem)', { lineHeight: '1.05', letterSpacing: '0' }],
+        'display-xl': ['clamp(3.25rem,8vw,5.5rem)', { lineHeight: '1.02', letterSpacing: '0' }],
       },
       spacing: {
         18: '4.5rem',
@@ -53,7 +54,7 @@ export default {
       },
       backgroundImage: {
         'warm-glow':
-          'radial-gradient(ellipse 80% 60% at 20% 80%, rgba(213,50,107,0.08) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 85% 20%, rgba(25,137,137,0.07) 0%, transparent 50%)',
+          'radial-gradient(ellipse 80% 60% at 20% 80%, rgba(213,50,107,0.08) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 85% 20%, rgba(25,137,185,0.07) 0%, transparent 50%)',
         'cta-glow':
           'radial-gradient(circle at 30% 50%, rgba(255,255,255,0.12) 0%, transparent 50%)',
       },

@@ -55,7 +55,7 @@ Open [http://localhost:5173](http://localhost:5173).
 | Framework | React 19 + TypeScript |
 | Build | Vite 8 |
 | Styling | Tailwind CSS v4 |
-| Routing | React Router v7 (lazy-loaded pages) |
+| Routing | React Router v7 (pages prerendered at build) |
 | Linting | oxlint |
 
 ---
@@ -81,7 +81,7 @@ npm run build
 npm run preview   # preview the dist/ output locally
 ```
 
-Output goes to `dist/` — ready for Netlify, Vercel, GitHub Pages, or any static host.
+Output goes to `dist/` — set up for Vercel through `vercel.json`.
 
 ---
 
@@ -111,9 +111,15 @@ All site copy:
 
 ### Images
 
-1. Add photos to `assets/photos/` (see `assets/photos/README.md` for filenames)
-2. Copy them to `public/images/photos/`
-3. Paths are configured in `src/config/images.ts` — the site falls back to SVG placeholders until real photos are added
+1. Add photos to `assets/photos/` (JPEG or PNG; export HEIC as JPEG first)
+2. Run `npm run images` — this writes WebP files to `public/images/photos/`, with smaller versions for phones, and removes photo metadata, including GPS location
+3. Point to the new file in `src/config/images.ts`
+
+Phone photos usually store where they were taken, and this repository is public. Strip the location before committing an original.
+
+### Page titles, descriptions, and search
+
+`src/config/seo.ts` holds each page's title and description. `npm run build` prerenders every page listed there to its own HTML file. When adding a page, add its route in `src/App.tsx`, its entry in `seo.ts`, and its URL in `public/sitemap.xml`.
 
 ### Request, volunteer, and donation flows
 
@@ -134,10 +140,11 @@ Google Forms and GoFundMe remain the systems of record. Do not add a client-side
 | Token | Hex | Usage |
 |-------|-----|-------|
 | `primary` | `#D5326B` | Donate CTA, heart accent |
-| `secondary` | `#198989` | Wordmark, links, focus rings |
-| `accent` | `#EAA21C` | Dividers, highlights |
+| `secondary` | `#1989B9` | Illustrations, borders, focus rings |
+| `secondary-surface` | `#167CA8` | Blue sections (white text needs the slightly deeper shade) |
+| `accent` | `#EAA21C` | Gold sections, highlights |
 | `cream` | `#FEF2E4` | Page background (light mode) |
-| `ink` | `#1A1A1A` | Body text (light mode) |
+| `primary-fg` / `secondary-fg` | `#B0265A` / `#12688F` | Small pink or blue text on cream |
 
 Defined in `tailwind.config.ts` and `src/index.css`. Dark mode uses theme-aware CSS variables for readable contrast in both themes.
 
@@ -146,8 +153,8 @@ Defined in `tailwind.config.ts` and `src/index.css`. Dark mode uses theme-aware 
 | Role | Font |
 |------|------|
 | Display headlines | [Anton](https://fonts.google.com/specimen/Anton) |
-| Body & UI | [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3) |
-| Quotes | [Rosario](https://fonts.google.com/specimen/Rosario) |
+| Body & UI | [Outfit](https://fonts.google.com/specimen/Outfit) |
+| Quotes | [Fraunces](https://fonts.google.com/specimen/Fraunces) italic |
 | Pull quotes | [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) |
 
 Google Fonts are loaded in `index.html`.

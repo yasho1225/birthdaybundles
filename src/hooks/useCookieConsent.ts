@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 const STORAGE_KEY = 'bb-cookie-consent'
 const CONSENT_EVENT = 'bb-cookie-consent-change'
@@ -13,20 +13,18 @@ export function setCookieConsent(): void {
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT))
 }
 
+function subscribe(listener: () => void) {
+  window.addEventListener('storage', listener)
+  window.addEventListener(CONSENT_EVENT, listener)
+  return () => {
+    window.removeEventListener('storage', listener)
+    window.removeEventListener(CONSENT_EVENT, listener)
+  }
+}
+
+/** True while the cookie notice still needs a response. */
 export function useCookieConsent(): boolean {
-  const [visible, setVisible] = useState(() => !getCookieConsent())
-
-  useEffect(() => {
-    const sync = () => setVisible(!getCookieConsent())
-    window.addEventListener('storage', sync)
-    window.addEventListener(CONSENT_EVENT, sync)
-    return () => {
-      window.removeEventListener('storage', sync)
-      window.removeEventListener(CONSENT_EVENT, sync)
-    }
-  }, [])
-
-  return visible
+  return useSyncExternalStore(subscribe, () => !getCookieConsent(), () => true)
 }
 
 export function useFloatingBottomOffset(): string {

@@ -1,18 +1,16 @@
-import { lazy, Suspense, useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import { Analytics } from '@vercel/analytics/react'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import { Layout } from './components/layout/Layout'
+import { usePageSeo } from './hooks/usePageSeo'
+import { About } from './pages/About'
+import { Contact } from './pages/Contact'
+import { Donate } from './pages/Donate'
 import { Home } from './pages/Home'
-import { captureUtmParams } from './utils/utm'
-
-const Donate = lazy(() => import('./pages/Donate').then((m) => ({ default: m.Donate })))
-const Request = lazy(() => import('./pages/Request').then((m) => ({ default: m.Request })))
-const Volunteer = lazy(() =>
-  import('./pages/Volunteer').then((m) => ({ default: m.Volunteer })),
-)
-const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
-const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })))
+import { NotFound } from './pages/NotFound'
+import { Request } from './pages/Request'
+import { Volunteer } from './pages/Volunteer'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -24,72 +22,25 @@ function ScrollToTop() {
   return null
 }
 
-function PageLoader() {
-  return (
-    <div className="flex min-h-[50vh] items-center justify-center">
-      <p className="font-heading text-sm font-bold uppercase tracking-wider text-ink/40">
-        Loading...
-      </p>
-    </div>
-  )
-}
-
+/** The router is supplied by main.tsx in the browser and entry-server.tsx at build time. */
 export default function App() {
-  useEffect(() => {
-    captureUtmParams()
-  }, [])
+  usePageSeo()
 
   return (
     <ThemeProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route
-              path="request"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <Request />
-                </Suspense>
-              }
-            />
-            <Route
-              path="donate"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <Donate />
-                </Suspense>
-              }
-            />
-            <Route
-              path="volunteer"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <Volunteer />
-                </Suspense>
-              }
-            />
-            <Route
-              path="about"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <About />
-                </Suspense>
-              }
-            />
-            <Route
-              path="contact"
-              element={
-                <Suspense fallback={<PageLoader />}>
-                  <Contact />
-                </Suspense>
-              }
-            />
-          </Route>
-        </Routes>
-        <Analytics />
-      </BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="request" element={<Request />} />
+          <Route path="donate" element={<Donate />} />
+          <Route path="volunteer" element={<Volunteer />} />
+          <Route path="about" element={<About />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+      <Analytics />
     </ThemeProvider>
   )
 }

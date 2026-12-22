@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { SITE } from '../../config/content'
-import { IMAGES } from '../../config/images'
+import { IMAGES, PLACEHOLDER_IMAGES } from '../../config/images'
 import { useGSAP, gsap } from '../../motion/gsap'
 import { Magnetic } from '../bits/Magnetic'
 import { Button } from '../ui/Button'
@@ -51,16 +51,16 @@ export function HeroExperience() {
             <span className="hero-line"><span className="hero-line-inner">Make a birthday</span></span>
             <span className="hero-line"><span className="hero-line-inner">feel <em>remembered.</em></span></span>
           </h1>
-          <p className="hero-detail">{SITE.missionBlurb}</p>
+          <p className="hero-detail">{SITE.heroSubtitle}</p>
           <div className="hero-actions">
             <Magnetic><Button as={Link} to="/request" size="lg">Request a free bundle <Icon name="arrow-right" size={18} /></Button></Magnetic>
             <Button as={Link} to="/donate" variant="white" size="lg">Support a birthday</Button>
           </div>
-          <p className="hero-trust"><span aria-hidden="true">✓</span>{SITE.trustCopy}</p>
+          <p className="hero-trust"><span aria-hidden="true">✓</span>{SITE.missionBlurb}</p>
         </div>
 
         <figure className="hero-media">
-          <OptimizedImage src="/images/photos/hero-celebration.png" fallback={IMAGES.gallery[4]} alt="Volunteers arranging a birthday cake, decorations, a gift, and party supplies" loading="eager" fetchPriority="high" />
+          <OptimizedImage src={IMAGES.hero} fallback={PLACEHOLDER_IMAGES.hero} alt="Volunteers arranging a birthday cake, decorations, a gift, and party supplies" loading="eager" fetchPriority="high" />
           <div className="hero-media-wash" aria-hidden="true" />
           <figcaption className="hero-media-note">
             <span>Prepared by volunteers</span>
