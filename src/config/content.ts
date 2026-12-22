@@ -29,7 +29,7 @@ export const IMPACT_STATS = [
   { value: '501(c)(3)', label: 'Official nonprofit' },
   { value: '4', label: 'Free service types' },
   { value: 'Atlanta', label: 'Area delivery' },
-  { value: 'Funds', label: 'Bundle + baking supplies' },
+  { value: '1 week', label: 'Notice to plan a bundle' },
 ] as const
 
 export const HOW_IT_WORKS = [
@@ -199,7 +199,7 @@ export const TEAM_MEMBERS = [
 
 /** Same order as IMAGES.gallery in images.ts. */
 const GALLERY_TEXT = [
-  { caption: 'A red velvet cake, boxed for delivery', alt: 'A homemade cake with cream frosting and red velvet crumbs in an open bakery box' },
+  { caption: 'A finished red velvet cake', alt: 'A homemade red velvet cake with cream frosting on a wooden cake stand' },
   { caption: 'Frosting the cupcakes', alt: 'Pale green frosting being piped onto a tray of chocolate cupcakes' },
   { caption: 'Cookies in the oven', alt: 'Two trays of cookies baking in a home oven' },
   { caption: 'Writing cards by hand', alt: 'A volunteer writing a card at a table beside a crate of boxed treats' },

@@ -19,10 +19,10 @@ export const IMAGES = {
     '/images/photos/saira.webp',
     '/images/photos/aarav.webp',
   ],
-  story: '/images/photos/cake-stand.webp',
+  story: '/images/photos/cake-boxed.webp',
   press: '/images/photos/kitchen-filming.webp',
   gallery: [
-    '/images/photos/cake-boxed.webp',
+    '/images/photos/cake-stand.webp',
     '/images/photos/gallery-3.webp',
     '/images/photos/gallery-2.webp',
     '/images/photos/gallery-4.webp',

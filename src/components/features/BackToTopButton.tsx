@@ -10,8 +10,14 @@ export function BackToTopButton() {
   const bottomOffset = useBackToTopBottomOffset()
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > SCROLL_THRESHOLD)
-    onScroll()
+    // Shown while scrolling up, so it never sits on top of content being read.
+    let last = window.scrollY
+    const onScroll = () => {
+      const current = window.scrollY
+      if (current <= SCROLL_THRESHOLD) setVisible(false)
+      else if (Math.abs(current - last) > 4) setVisible(current < last)
+      last = current
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])

@@ -57,7 +57,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
       <button
         type="button"
         className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
@@ -92,7 +92,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                 onClick={onClose}
                 className={({ isActive }) =>
                   `block rounded-xl px-4 py-3.5 font-body text-base font-bold transition-colors focus-ring ${
-                    isActive ? 'bg-secondary/10 text-secondary' : 'text-ink hover:bg-ink/5'
+                    isActive ? 'bg-secondary/10 text-secondary-fg' : 'text-ink hover:bg-ink/5'
                   }`
                 }
               >

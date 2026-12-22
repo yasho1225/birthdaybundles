@@ -26,7 +26,8 @@ export function BundleAssembly() {
         defaults: { ease: 'power2.inOut' },
         scrollTrigger: {
           trigger: root.current,
-          start: 'top top',
+          // Pin just below the sticky header.
+          start: () => `top ${document.querySelector('.birthday-nav')?.clientHeight ?? 0}`,
           end: () => `+=${Math.min(window.innerHeight * 2.9, 2700)}`,
           pin: true,
           scrub: 0.8,

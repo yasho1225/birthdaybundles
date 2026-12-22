@@ -16,6 +16,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   useEffect(() => {
     if (!isOpen) return
 
+    const previousFocus = document.activeElement as HTMLElement | null
     inputRef.current?.focus()
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
@@ -25,6 +26,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     return () => {
       document.body.style.overflow = ''
       document.removeEventListener('keydown', onKeyDown)
+      previousFocus?.focus({ preventScroll: true })
     }
   }, [isOpen, onClose])
 

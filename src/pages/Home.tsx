@@ -96,7 +96,7 @@ export function Home() {
       <section className="human-outcome" aria-labelledby="outcome-heading">
         <div className="section-container-wide outcome-layout">
           <figure className="outcome-image">
-            <OptimizedImage src={IMAGES.story} fallback="/images/placeholders/gallery-2.svg" alt="A homemade red velvet cake with cream frosting on a wooden cake stand" />
+            <OptimizedImage src={IMAGES.story} fallback="/images/placeholders/gallery-2.svg" alt="A homemade cake with cream frosting and red velvet crumbs in an open bakery box" />
             <figcaption className="outcome-caption">The box is the object. Feeling remembered is the outcome.</figcaption>
           </figure>
           <div className="outcome-copy">
@@ -145,14 +145,14 @@ export function Home() {
           <div className="action-routes">
             <SpotlightCard className="action-route action-sponsor">
               <span className="action-icon"><Icon name="gift" size={34} /></span>
-              <p>Free birthday, holiday, milestone, and just-because deliveries are available in the Atlanta area.</p>
               <h3>Start a bundle request.</h3>
+              <p>Free birthday, holiday, milestone, and just-because deliveries are available in the Atlanta area.</p>
               <Magnetic><Button as={Link} to="/request" size="lg" variant="white">Request a free bundle <Icon name="arrow-right" size={18} /></Button></Magnetic>
             </SpotlightCard>
             <SpotlightCard className="action-route action-volunteer">
               <span className="action-icon"><Icon name="hand-heart" size={34} /></span>
-              <p>{VOLUNTEER_ROLES[0].description}</p>
               <h3>Bring your time, care, or cake.</h3>
+              <p>{VOLUNTEER_ROLES[0].description}</p>
               <div className="action-links">
                 <a href={trackedUrl(LINKS.volunteerForm)} target="_blank" rel="noreferrer">Volunteer with us <Icon name="external" size={16} /></a>
                 <Link to="/donate">Support a birthday <Icon name="arrow-right" size={16} /></Link>

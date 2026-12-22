@@ -23,21 +23,11 @@ export function HeroExperience() {
 
     const mm = gsap.matchMedia()
     mm.add('(min-width: 900px)', () => {
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top top',
-          end: '+=125%',
-          pin: true,
-          scrub: 0.9,
-          anticipatePin: 1,
-        },
-      })
-        .to('.hero-kicker, .hero-detail, .hero-actions, .hero-trust', { y: -32, autoAlpha: 0, stagger: 0.025, duration: 0.32 }, 0)
-        .to('.hero-title', { yPercent: -14, scale: 0.8, autoAlpha: 0.82, transformOrigin: 'left top', duration: 0.78 }, 0)
-        .to('.hero-media', { xPercent: -23, scale: 1.18, clipPath: 'inset(0% 0% 0% 0%)', duration: 1 }, 0)
-        .to('.hero-media img', { scale: 1.08, yPercent: -3, duration: 1 }, 0)
-        .to('.hero-media-note', { yPercent: -32, rotate: -2, duration: 1 }, 0)
+      gsap.fromTo(
+        '.hero-media > img',
+        { scale: 1.015 },
+        { scale: 1.08, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.8 } },
+      )
     })
     return () => mm.revert()
   }, { scope: root })

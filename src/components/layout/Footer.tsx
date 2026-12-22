@@ -18,7 +18,7 @@ export function Footer() {
     <footer className="birthday-footer relative overflow-hidden bg-inverse text-on-dark no-print">
       <div className="absolute inset-0 bg-warm-glow opacity-30" aria-hidden="true" />
 
-      <div className="section-container relative py-16 md:py-20">
+      <div className="section-container-wide relative py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo variant="full" theme="dark" />
@@ -32,7 +32,7 @@ export function Footer() {
 
           <div className="md:col-span-3">
             <h2 className="font-heading text-sm font-semibold text-on-dark">Quick links</h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-3">
               {[
                 { label: 'Request a bundle', to: '/request' },
                 { label: 'Donate', to: '/donate' },
@@ -43,7 +43,7 @@ export function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="interactive-link-on-dark font-body text-sm focus-ring rounded-ui"
+                    className="interactive-link-on-dark inline-flex min-h-11 items-center font-body text-sm focus-ring rounded-ui"
                   >
                     {link.label}
                   </Link>
@@ -54,11 +54,11 @@ export function Footer() {
 
           <div className="md:col-span-4">
             <h2 className="font-heading text-sm font-semibold text-on-dark">Connect</h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-3">
               <li>
                 <ExternalLink
                   href={LINKS.instagram}
-                  className="interactive-link-on-dark inline-flex items-center gap-2.5 font-body text-sm focus-ring rounded-ui"
+                  className="interactive-link-on-dark inline-flex min-h-11 items-center gap-2.5 font-body text-sm focus-ring rounded-ui"
                 >
                   <InstagramIcon />
                   Instagram
@@ -67,7 +67,7 @@ export function Footer() {
               <li>
                 <ExternalLink
                   href={LINKS.gofundme}
-                  className="interactive-link-on-dark font-body text-sm focus-ring rounded-ui"
+                  className="interactive-link-on-dark inline-flex min-h-11 items-center font-body text-sm focus-ring rounded-ui"
                 >
                   GoFundMe
                 </ExternalLink>
@@ -75,7 +75,7 @@ export function Footer() {
               <li>
                 <ExternalLink
                   href={LINKS.volunteerForm}
-                  className="interactive-link-on-dark font-body text-sm focus-ring rounded-ui"
+                  className="interactive-link-on-dark inline-flex min-h-11 items-center font-body text-sm focus-ring rounded-ui"
                 >
                   Volunteer sign-up
                 </ExternalLink>

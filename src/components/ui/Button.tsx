@@ -15,7 +15,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   primary:
     'bg-primary text-white shadow-soft hover:bg-primary/92 active:scale-[0.98]',
   secondary:
-    'bg-secondary-fg text-white shadow-soft hover:bg-secondary-fg/92 active:scale-[0.98]',
+    'bg-[var(--color-secondary-surface)] text-white shadow-soft hover:brightness-95 active:scale-[0.98]',
   ghost:
     'bg-transparent text-secondary-fg hover:bg-secondary/8 active:scale-[0.98]',
   white:
@@ -25,7 +25,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 }
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'px-4 py-2 text-sm',
+  sm: 'min-h-11 px-4 py-2 text-sm whitespace-nowrap',
   md: 'px-6 py-2.5 text-base',
   lg: 'px-8 py-3.5 text-lg',
 }

@@ -10,7 +10,7 @@ export function PageHeader({ title, subtitle, children }: PageHeaderProps) {
   return (
     <header className="page-story-header">
       <div className="page-story-orbit" aria-hidden="true" />
-      <div className="section-container-wide relative py-20 md:py-32">
+      <div className="section-container-wide relative py-14 md:py-20">
         <ScrollReveal>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-8">
