@@ -7,7 +7,15 @@ export function CookieBanner() {
 
   useEffect(() => {
     const consent = localStorage.getItem('bb-cookie-consent')
-    if (!consent) setVisible(true)
+    if (consent) return
+    const show = () => setVisible(true)
+    // On phones, wait for the first scroll so the notice doesn't cover the main button.
+    if (window.matchMedia('(min-width: 640px)').matches) {
+      show()
+      return
+    }
+    window.addEventListener('scroll', show, { once: true, passive: true })
+    return () => window.removeEventListener('scroll', show)
   }, [])
 
   const dismiss = () => {
@@ -21,17 +29,14 @@ export function CookieBanner() {
     <div
       role="dialog"
       aria-label="Cookie notice"
-      className="fixed bottom-0 left-0 right-0 z-40 border-t border-ink/8 bg-surface/95 p-4 backdrop-blur-lg no-print md:p-5"
+      className="fixed bottom-3 left-3 right-3 z-40 flex items-center gap-3 rounded-ui border border-ink/10 bg-surface p-3 pl-4 shadow-lift no-print sm:right-auto sm:max-w-md"
     >
-      <div className="section-container flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-        <p className="max-w-2xl font-body text-sm text-muted">
-          We use essential cookies and local storage to remember your preferences (theme, cookie
-          consent). No third-party tracking cookies are used.
-        </p>
-        <Button type="button" onClick={dismiss} size="sm" variant="secondary" className="shrink-0">
-          Got it
-        </Button>
-      </div>
+      <p className="font-body text-sm leading-snug text-muted">
+        We remember your preferences on this device. No tracking cookies.
+      </p>
+      <Button type="button" onClick={dismiss} size="sm" variant="secondary" className="shrink-0">
+        Got it
+      </Button>
     </div>
   )
 }

@@ -24,7 +24,7 @@ export function Logo({ variant = 'full', theme = 'light', className = '' }: Logo
         height={171}
         className={`${markSize} w-auto shrink-0 transition-transform duration-300 ease-out group-hover:scale-105`}
       />
-      <span className="font-display text-lg leading-tight tracking-wide sm:text-xl">
+      <span className="whitespace-nowrap font-display text-lg leading-tight tracking-wide sm:text-xl">
         <span className={first}>Birthday</span> <span className={second}>Bundles</span>
       </span>
     </Link>

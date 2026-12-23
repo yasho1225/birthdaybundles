@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { HOW_IT_WORKS, IMPACT_STATS, VOLUNTEER_ROLES } from '../config/content'
+import { FOUNDER_STORY, HOW_IT_WORKS, IMPACT_STATS, SITE, TEAM_MEMBERS, VOLUNTEER_ROLES } from '../config/content'
 import { LINKS } from '../config/links'
 import { IMAGES } from '../config/images'
 import { useTrackedUrl } from '../hooks/useTrackedUrl'
@@ -15,6 +15,8 @@ import { Magnetic } from '../components/bits/Magnetic'
 import { Button } from '../components/ui/Button'
 import { Icon } from '../components/ui/Icon'
 import { OptimizedImage } from '../components/ui/OptimizedImage'
+
+const founder = TEAM_MEMBERS[0]
 
 export function Home() {
   const trackedUrl = useTrackedUrl()
@@ -77,14 +79,29 @@ export function Home() {
       <section className="proof-bridge" aria-labelledby="proof-heading">
         <div className="section-container-wide proof-layout">
           <div className="proof-statement">
-            <p className="chapter-kicker">The promise</p>
-            <h2 id="proof-heading">A birthday is a small day that can say something <em>enormous.</em></h2>
-            <p>It says: you belong here, your milestones matter, and your community remembered.</p>
+            <p className="chapter-kicker">Our mission</p>
+            <h2 id="proof-heading">No child’s birthday should go <em>unnoticed.</em></h2>
+            <p>{SITE.missionDetail}</p>
           </div>
           <div className="proof-grid">
             {IMPACT_STATS.map((stat) => (
               <div key={stat.label} className="proof-stat"><span><CountUp value={stat.value} /></span><p>{stat.label}</p></div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="founder-story" aria-labelledby="founder-heading">
+        <div className="section-container-wide founder-layout">
+          <figure>
+            <OptimizedImage src={founder.src} fallback={founder.fallback} alt={`Portrait of ${founder.name}`} sizes="(min-width: 900px) 33vw, 100vw" />
+            <figcaption><strong>{founder.name}</strong><span>{founder.role}</span></figcaption>
+          </figure>
+          <div>
+            <p className="chapter-kicker">Our story</p>
+            <h2 id="founder-heading">{FOUNDER_STORY.heading}</h2>
+            <p>{FOUNDER_STORY.summary}</p>
+            <Button as={Link} to="/about" variant="primary">Read our story <Icon name="arrow-right" size={17} /></Button>
           </div>
         </div>
       </section>
@@ -96,8 +113,8 @@ export function Home() {
       <section className="human-outcome" aria-labelledby="outcome-heading">
         <div className="section-container-wide outcome-layout">
           <figure className="outcome-image">
-            <OptimizedImage src={IMAGES.story} fallback="/images/placeholders/gallery-2.svg" alt="A homemade red velvet cake with cream frosting on a wooden cake stand" />
-            <figcaption className="outcome-caption">The box is the object. Feeling remembered is the outcome.</figcaption>
+            <OptimizedImage src={IMAGES.story} fallback="/images/placeholders/gallery-2.svg" alt="A homemade cake with cream frosting and red velvet crumbs in an open bakery box" />
+            <figcaption className="outcome-caption">Baked at home, for one child’s birthday.</figcaption>
           </figure>
           <div className="outcome-copy">
             <p className="chapter-kicker">What the bundle really holds</p>
@@ -105,7 +122,6 @@ export function Home() {
             <p className="outcome-lead">The cake gets eaten. The balloons come down. The feeling of being celebrated stays.</p>
             <p className="community-update-label">Community updates</p>
             <EditorialCarousel />
-            <Button as={Link} to="/about" variant="outline">Read our story <Icon name="arrow-right" size={17} /></Button>
           </div>
         </div>
       </section>
@@ -114,8 +130,8 @@ export function Home() {
         <div className="section-container-wide">
           <div className="delivery-heading">
             <p className="chapter-kicker">How joy gets there</p>
-            <h2 id="delivery-heading">A clear path from a quiet need to a full celebration.</h2>
-            <p>Every request is handled with care. Every bundle is prepared thoughtfully. Every delivery protects a family’s dignity.</p>
+            <h2 id="delivery-heading">How to get a bundle, in three steps.</h2>
+            <p>Bundles are free. Please ask at least one week before the day you need it.</p>
           </div>
           <div className="process-rail" aria-hidden="true"><span className="process-rail-fill" /></div>
           <div className="process-accordion">
@@ -145,14 +161,14 @@ export function Home() {
           <div className="action-routes">
             <SpotlightCard className="action-route action-sponsor">
               <span className="action-icon"><Icon name="gift" size={34} /></span>
-              <p>Free birthday, holiday, milestone, and just-because deliveries are available in the Atlanta area.</p>
               <h3>Start a bundle request.</h3>
+              <p>Free birthday, holiday, milestone, and just-because deliveries are available in the Atlanta area.</p>
               <Magnetic><Button as={Link} to="/request" size="lg" variant="white">Request a free bundle <Icon name="arrow-right" size={18} /></Button></Magnetic>
             </SpotlightCard>
             <SpotlightCard className="action-route action-volunteer">
               <span className="action-icon"><Icon name="hand-heart" size={34} /></span>
-              <p>{VOLUNTEER_ROLES[0].description}</p>
               <h3>Bring your time, care, or cake.</h3>
+              <p>{VOLUNTEER_ROLES[0].description}</p>
               <div className="action-links">
                 <a href={trackedUrl(LINKS.volunteerForm)} target="_blank" rel="noreferrer">Volunteer with us <Icon name="external" size={16} /></a>
                 <Link to="/donate">Support a birthday <Icon name="arrow-right" size={16} /></Link>

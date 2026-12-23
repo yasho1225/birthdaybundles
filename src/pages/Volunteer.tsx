@@ -78,11 +78,12 @@ export function Volunteer() {
       <section id="volunteer-form" className="volunteer-form-section" aria-labelledby="volunteer-form-heading">
         <div className="section-container-wide volunteer-form-grid">
           <div className="volunteer-form-copy">
-            <p>Volunteer baker form</p>
+            <p>Volunteer form</p>
             <h2 id="volunteer-form-heading">Ready to join in?</h2>
             <p>
-              Complete the secure Google Form below. It asks a few practical questions so the
-              Birthday Bundles team can match you with a meaningful way to help.
+              Complete the secure Google Form here. It asks a few practical questions so the
+              Birthday Bundles team can match you with a meaningful way to help. Not a baker? Use the same form and tell us
+              how you would like to help.
             </p>
             <Button
               as="a"
@@ -92,7 +93,7 @@ export function Volunteer() {
               variant="outline"
               size="lg"
             >
-              Open secure volunteer form <Icon name="external" size={17} />
+              Open volunteer form <Icon name="external" size={17} />
             </Button>
           </div>
           <div className="volunteer-google-form">

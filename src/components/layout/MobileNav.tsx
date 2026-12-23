@@ -57,16 +57,17 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
       <button
         type="button"
-        className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={onClose}
         aria-label="Close menu"
       />
       <nav
         ref={navRef}
-        className="absolute right-0 top-0 flex h-full w-[min(20rem,85vw)] flex-col bg-cream p-6 shadow-xl"
+        data-lenis-prevent
+        className="absolute right-0 top-0 flex h-full w-[min(20rem,85vw)] flex-col overflow-y-auto overscroll-contain bg-cream p-6 shadow-xl *:shrink-0"
       >
         <div className="flex items-center justify-between">
           <Logo variant="compact" theme={theme === 'dark' ? 'dark' : 'light'} />
@@ -92,7 +93,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
                 onClick={onClose}
                 className={({ isActive }) =>
                   `block rounded-xl px-4 py-3.5 font-body text-base font-bold transition-colors focus-ring ${
-                    isActive ? 'bg-secondary/10 text-secondary' : 'text-ink hover:bg-ink/5'
+                    isActive ? 'bg-secondary/10 text-secondary-fg' : 'text-ink hover:bg-ink/5'
                   }`
                 }
               >
@@ -104,7 +105,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
 
         <div className="mt-auto grid gap-3 pt-6">
           <Button as={NavLink} to="/request" onClick={onClose} className="w-full">
-            Request a Bundle
+            Request a bundle
           </Button>
           <Button as={NavLink} to="/donate" onClick={onClose} variant="outline" className="w-full">
             Donate

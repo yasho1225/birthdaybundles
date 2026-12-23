@@ -1,7 +1,7 @@
 import {
   ABOUT_VALUES,
   BUNDLE_ITEMS,
-  NAV_ITEMS,
+  CONTACT_INFO,
   ORIGIN_STORY,
   REQUEST_SERVICES,
   SITE,
@@ -25,16 +25,10 @@ export const SEARCH_INDEX: SearchResult[] = [
     path: '/request',
     category: 'Page',
   },
-  { title: 'Donate', excerpt: SITE.trustCopy, path: '/donate', category: 'Page' },
+  { title: 'Donate', excerpt: 'Give through GoFundMe. Donations are tax-deductible.', path: '/donate', category: 'Page' },
   { title: 'Volunteer & Bake', excerpt: 'Join our community of volunteers and bakers.', path: '/volunteer', category: 'Page' },
   { title: 'Our Story', excerpt: SITE.missionBlurb, path: '/about', category: 'Page' },
-  { title: 'Contact', excerpt: 'Get in touch with Birthday Bundles.', path: '/contact', category: 'Page' },
-  ...NAV_ITEMS.filter((item) => item.path !== '/request').map((item) => ({
-    title: item.label,
-    excerpt: `Navigate to ${item.label}`,
-    path: item.path,
-    category: 'Navigation',
-  })),
+  { title: 'Contact', excerpt: `Email ${CONTACT_INFO.email}, phone ${CONTACT_INFO.phone}, or message us on Instagram.`, path: '/contact', category: 'Page' },
   ...BUNDLE_ITEMS.map((item) => ({
     title: item.label,
     excerpt: item.description,
@@ -79,28 +73,18 @@ export const SEARCH_INDEX: SearchResult[] = [
   })),
 ]
 
+/** Words in the text that begin with the search term, so "age" finds "ages" but not "message". */
+function matchesWord(text: string, term: string): boolean {
+  return ` ${text.toLowerCase().replace(/[^\p{L}\p{N}@.-]+/gu, ' ')}`.includes(` ${term}`)
+}
+
 export function searchContent(query: string, limit = 8): SearchResult[] {
-  const normalized = query.trim().toLowerCase()
-  if (!normalized) return []
+  const terms = query.toLowerCase().split(/[^\p{L}\p{N}@.-]+/u).filter(Boolean)
+  if (!terms.length) return []
 
-  const scored = SEARCH_INDEX.map((item) => {
-    const haystack = `${item.title} ${item.excerpt} ${item.category}`.toLowerCase()
-    const titleMatch = item.title.toLowerCase().includes(normalized)
-    const excerptMatch = item.excerpt.toLowerCase().includes(normalized)
-    const score = (titleMatch ? 3 : 0) + (excerptMatch ? 1 : 0) + (haystack.includes(normalized) ? 1 : 0)
-    return { item, score }
-  })
-    .filter(({ score }) => score > 0)
+  return SEARCH_INDEX.filter((item) => terms.every((term) => matchesWord(`${item.title} ${item.excerpt}`, term)))
+    .map((item) => ({ item, score: terms.filter((term) => matchesWord(item.title, term)).length }))
     .sort((a, b) => b.score - a.score)
-
-  const seen = new Set<string>()
-  const results: SearchResult[] = []
-  for (const { item } of scored) {
-    const key = `${item.path}-${item.title}`
-    if (seen.has(key)) continue
-    seen.add(key)
-    results.push(item)
-    if (results.length >= limit) break
-  }
-  return results
+    .slice(0, limit)
+    .map(({ item }) => item)
 }

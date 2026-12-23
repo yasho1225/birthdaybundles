@@ -17,7 +17,7 @@ export function Layout() {
   }, { scope: mainRef, dependencies: [pathname], revertOnUpdate: true })
 
   return (
-    <div className="site-shell flex min-h-screen flex-col overflow-x-hidden">
+    <div className="site-shell flex min-h-screen flex-col overflow-x-clip">
       <Header />
       <main ref={mainRef} id="main-content" className="flex-1">
         <Outlet />

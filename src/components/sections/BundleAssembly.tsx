@@ -26,7 +26,8 @@ export function BundleAssembly() {
         defaults: { ease: 'power2.inOut' },
         scrollTrigger: {
           trigger: root.current,
-          start: 'top top',
+          // Pin just below the sticky header.
+          start: () => `top ${document.querySelector('.birthday-nav')?.clientHeight ?? 0}`,
           end: () => `+=${Math.min(window.innerHeight * 2.9, 2700)}`,
           pin: true,
           scrub: 0.8,
@@ -76,7 +77,7 @@ export function BundleAssembly() {
         <div className="bundle-copy-column">
           <p className="chapter-kicker">What your support becomes</p>
           <h2 id="bundle-assembly-heading">Build a birthday, one thoughtful thing at a time.</h2>
-          <p className="bundle-intro">Not a collection of party supplies. A complete moment, considered from the child’s point of view.</p>
+          <p className="bundle-intro">A cake, decorations, a small gift and party supplies, packed together for one child.</p>
           <ol className="bundle-steps">
             {BUNDLE_ITEMS.map((item, index) => (
               <li key={item.label} className={`bundle-step ${active === index ? 'is-active' : ''} ${active > index ? 'is-complete' : ''}`} aria-current={active === index ? 'step' : undefined}>

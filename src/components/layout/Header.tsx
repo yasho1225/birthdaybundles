@@ -47,14 +47,14 @@ export function Header() {
         <div className="section-container-wide flex items-center justify-between gap-3 py-3 sm:py-4">
           <Logo variant="compact" theme={theme === 'dark' ? 'dark' : 'light'} />
 
-          <nav className="birthday-nav-links hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          <nav className="birthday-nav-links hidden items-center gap-1 xl:flex" aria-label="Main navigation">
             {NAV_ITEMS.filter((item) => item.path !== '/request').map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 end={item.path === '/'}
                 className={({ isActive }) =>
-                  `rounded-ui px-3 py-2 font-heading text-sm font-medium transition-colors duration-200 ease-out focus-ring lg:px-4 ${
+                  `whitespace-nowrap rounded-ui px-3 py-2 font-heading text-sm font-medium transition-colors duration-200 ease-out focus-ring lg:px-4 ${
                     isActive
                       ? 'bg-primary/8 text-primary-fg'
                       : 'text-muted hover:bg-ink/5 hover:text-ink'
@@ -78,8 +78,8 @@ export function Header() {
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
-              <span className="hidden lg:inline">Search</span>
-              <kbd className="hidden rounded bg-ink/5 px-1.5 py-0.5 font-mono text-xs lg:inline">⌘K</kbd>
+              <span className="hidden xl:inline">Search</span>
+              <kbd className="hidden rounded bg-ink/5 px-1.5 py-0.5 font-mono text-xs xl:inline">⌘K</kbd>
             </button>
 
             <button
@@ -95,13 +95,13 @@ export function Header() {
 
             <ThemeToggle />
 
-            <Button as={NavLink} to="/request" size="sm" className="!hidden lg:!inline-flex">
-              Request a Bundle
+            <Button as={NavLink} to="/request" size="sm" className="!hidden xl:!inline-flex">
+              Request a bundle
             </Button>
 
             <button
               type="button"
-              className="flex min-h-11 min-w-11 items-center justify-center rounded-ui p-2 text-ink transition-colors duration-200 ease-out hover:bg-ink/5 focus-ring lg:hidden"
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-ui p-2 text-ink transition-colors duration-200 ease-out hover:bg-ink/5 focus-ring xl:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}

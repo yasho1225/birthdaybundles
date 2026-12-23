@@ -7,10 +7,11 @@ export const SITE = {
   tagline: 'Every child deserves to be celebrated.',
   heroSubtitle:
     'Free homemade birthday cakes, gifts, and handwritten cards for kids and young adults in Atlanta-area shelters.',
-  mission:
-    'Birthday Bundles brings joy to children living in shelters through birthday celebrations, baked goods, and milestone gifts.',
+  mission: 'No child’s birthday should go unnoticed.',
+  missionDetail:
+    'Birthday Bundles makes sure children and young adults staying in Atlanta-area shelters are celebrated. Volunteers bake a homemade cake or cupcakes, add a small gift and a handwritten card, and deliver it all for free.',
   missionBlurb:
-    'Birthday Bundles is an official 501(c)(3) student-led nonprofit based in Alpharetta, GA.',
+    'Birthday Bundles is an official 501(c)(3) student-led nonprofit based in Alpharetta, GA.',
   trustCopy:
     'Free birthday, holiday, milestone, and just-because deliveries for children in the Atlanta area.',
 } as const
@@ -24,12 +25,12 @@ export const NAV_ITEMS = [
   { label: 'Contact', path: '/contact' },
 ] as const
 
-/** Facts verified on Birthday Bundles' original public site. */
+/** The number of families was reported by CBS News Atlanta in August 2026. Update it as it grows. */
 export const IMPACT_STATS = [
+  { value: '136+', label: 'Families reached across metro Atlanta' },
+  { value: 'Free', label: 'For every family' },
+  { value: 'Student-led', label: 'By local volunteers' },
   { value: '501(c)(3)', label: 'Official nonprofit' },
-  { value: '4', label: 'Free service types' },
-  { value: 'Atlanta', label: 'Area delivery' },
-  { value: 'Funds', label: 'Bundle + baking supplies' },
 ] as const
 
 export const HOW_IT_WORKS = [
@@ -130,7 +131,7 @@ export const VOLUNTEER_FAQ = [
   {
     question: 'Do volunteer bakers need kitchen access?',
     answer:
-      'Yes. The Volunteer Baker Form asks bakers to confirm that they have access to a kitchen.',
+      'Yes. The volunteer form asks bakers to confirm that they have access to a kitchen.',
   },
   {
     question: 'What can I help with?',
@@ -199,7 +200,7 @@ export const TEAM_MEMBERS = [
 
 /** Same order as IMAGES.gallery in images.ts. */
 const GALLERY_TEXT = [
-  { caption: 'A red velvet cake, boxed for delivery', alt: 'A homemade cake with cream frosting and red velvet crumbs in an open bakery box' },
+  { caption: 'A finished red velvet cake', alt: 'A homemade red velvet cake with cream frosting on a wooden cake stand' },
   { caption: 'Frosting the cupcakes', alt: 'Pale green frosting being piped onto a tray of chocolate cupcakes' },
   { caption: 'Cookies in the oven', alt: 'Two trays of cookies baking in a home oven' },
   { caption: 'Writing cards by hand', alt: 'A volunteer writing a card at a table beside a crate of boxed treats' },
@@ -224,18 +225,29 @@ export const CONTACT_INFO = {
   charityId: '41-4325837',
 } as const
 
+/** Founding details as reported by CBS News Atlanta (see LINKS.cbsArticle). */
+export const FOUNDER_STORY = {
+  heading: 'It started with a student who loved to bake.',
+  summary:
+    'Reyha Raghavaraju, a high school student in Alpharetta, founded Birthday Bundles after an experience volunteering at a food distribution, turning a love of baking into birthday celebrations for families in need.',
+} as const
+
 export const ORIGIN_STORY = [
   {
-    title: 'Celebrations are care',
-    body: 'Birthday Bundles brings joy to children living in shelters through birthday celebrations, baked goods, and milestone gifts.',
+    title: 'How it started',
+    body: FOUNDER_STORY.summary,
   },
   {
-    title: 'More than one kind of moment',
-    body: 'The organization offers free Birthday Bundles, Special Occasion Deliveries, Holiday Bundles, and Just Because Deliveries.',
+    title: 'Why birthdays',
+    body: 'When a family is staying in a shelter, a birthday can easily go unnoticed. We believe every child deserves to be celebrated, wherever they are living.',
   },
   {
-    title: 'Local and community-powered',
-    body: 'Birthday Bundles is an official 501(c)(3) student-led nonprofit based in Alpharetta, GA, serving the Atlanta area.',
+    title: 'What we do',
+    body: 'Volunteers bake a homemade cake or cupcakes, add a small gift and a handwritten card, and deliver the bundle for free. We celebrate holidays and milestones too.',
+  },
+  {
+    title: 'Where we are now',
+    body: 'Birthday Bundles is an official 501(c)(3) nonprofit, led by students in Alpharetta, GA. We have reached more than 136 families across metro Atlanta.',
   },
 ] as const
 

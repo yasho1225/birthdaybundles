@@ -34,6 +34,5 @@ export function useFloatingBottomOffset(): string {
 
 export function useBackToTopBottomOffset(): string {
   const cookieVisible = useCookieConsent()
-  // Stack above the contact FAB (56px) with a 12px gap
-  return cookieVisible ? 'bottom-44 md:bottom-48' : 'bottom-24 md:bottom-28'
+  return cookieVisible ? 'bottom-28' : 'bottom-5'
 }
