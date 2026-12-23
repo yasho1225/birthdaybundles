@@ -11,7 +11,7 @@ export const SITE = {
   missionDetail:
     'Birthday Bundles makes sure children and young adults staying in Atlanta-area shelters are celebrated. Volunteers bake a homemade cake or cupcakes, add a small gift and a handwritten card, and deliver it all for free.',
   missionBlurb:
-    'Birthday Bundles is an official 501(c)(3) student-led nonprofit based in Alpharetta, GA.',
+    'Birthday Bundles is an official 501(c)(3) student-led nonprofit based in Alpharetta, GA.',
   trustCopy:
     'Free birthday, holiday, milestone, and just-because deliveries for children in the Atlanta area.',
 } as const
@@ -131,7 +131,7 @@ export const VOLUNTEER_FAQ = [
   {
     question: 'Do volunteer bakers need kitchen access?',
     answer:
-      'Yes. The Volunteer Baker Form asks bakers to confirm that they have access to a kitchen.',
+      'Yes. The volunteer form asks bakers to confirm that they have access to a kitchen.',
   },
   {
     question: 'What can I help with?',

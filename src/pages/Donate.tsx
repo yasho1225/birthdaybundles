@@ -90,7 +90,7 @@ export function Donate() {
             <p>A secure next step</p>
             <h2 id="donate-embed-heading">Give when it feels right.</h2>
             <p>
-              The campaign below is managed by GoFundMe. If it does not load in your browser,
+              The campaign on this page is managed by GoFundMe. If it does not load in your browser,
               use the secure campaign link instead.
             </p>
             <Button

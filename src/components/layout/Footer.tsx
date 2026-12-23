@@ -89,7 +89,7 @@ export function Footer() {
             &copy; {__BUILD_YEAR__} Birthday Bundles. All rights reserved.
           </p>
           <p className="font-body text-sm text-on-dark-muted">
-            Birthday Bundles Inc. is a 501(c)(3) nonprofit; donations are tax-deductible. EIN{' '}
+            Birthday Bundles Inc. is a 501(c)(3) nonprofit; donations are tax&#8209;deductible. EIN{' '}
             <span className="whitespace-nowrap">{CONTACT_INFO.charityId}</span>.
           </p>
         </div>

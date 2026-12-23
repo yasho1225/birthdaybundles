@@ -37,7 +37,7 @@ export function Request() {
           </ScrollReveal>
 
           <ScrollReveal className="request-bulk-note" delay={120}>
-            <span className="request-bulk-mark" aria-hidden="true">03+</span>
+            <span className="request-bulk-mark" aria-hidden="true">4+</span>
             <div>
               <p className="request-eyebrow">Larger deliveries</p>
               <h3>Planning for a group?</h3>

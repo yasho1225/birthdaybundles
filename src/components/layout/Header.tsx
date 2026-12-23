@@ -96,7 +96,7 @@ export function Header() {
             <ThemeToggle />
 
             <Button as={NavLink} to="/request" size="sm" className="!hidden xl:!inline-flex">
-              Request a Bundle
+              Request a bundle
             </Button>
 
             <button
