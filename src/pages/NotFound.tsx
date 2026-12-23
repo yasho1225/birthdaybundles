@@ -4,7 +4,7 @@ import { PageHeader } from '../components/ui/PageHeader'
 
 export function NotFound() {
   return (
-    <PageHeader title="That page isn’t here" subtitle="The link may be old, or there’s a typo in the address.">
+    <PageHeader title="We can’t find that page." subtitle="It may have moved. The homepage is a good place to start again.">
       <Button as={Link} to="/" size="lg">Go to the homepage</Button>
     </PageHeader>
   )

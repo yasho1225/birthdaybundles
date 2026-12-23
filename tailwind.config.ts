@@ -25,6 +25,7 @@ export default {
         display: ['Anton', 'Impact', 'Arial Narrow', 'sans-serif'],
         heading: ['Outfit', 'system-ui', 'sans-serif'],
         body: ['Outfit', 'system-ui', 'sans-serif'],
+        quote: ['Fraunces', 'Georgia', 'serif'],
       },
       fontSize: {
         'display-sm': ['clamp(2rem,4.5vw,2.75rem)', { lineHeight: '1.12', letterSpacing: '0' }],
@@ -51,8 +52,28 @@ export default {
         lift: '0 12px 40px -12px rgba(26, 26, 26, 0.15)',
         'soft-dark': '0 4px 24px -4px rgba(0, 0, 0, 0.4)',
       },
+      backgroundImage: {
+        'warm-glow':
+          'radial-gradient(ellipse 80% 60% at 20% 80%, rgba(213,50,107,0.08) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 85% 20%, rgba(25,137,185,0.07) 0%, transparent 50%)',
+        'cta-glow':
+          'radial-gradient(circle at 30% 50%, rgba(255,255,255,0.12) 0%, transparent 50%)',
+      },
       transitionTimingFunction: {
         out: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+      animation: {
+        'fade-up': 'fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'hero-scale': 'heroScale 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+      },
+      keyframes: {
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        heroScale: {
+          '0%': { transform: 'scale(1.04)' },
+          '100%': { transform: 'scale(1)' },
+        },
       },
     },
   },

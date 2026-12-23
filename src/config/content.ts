@@ -1,3 +1,4 @@
+import type { IconName } from '../types/icons'
 import { LINKS } from './links'
 import { IMAGES, PLACEHOLDER_IMAGES, imagePair } from './images'
 
@@ -7,7 +8,6 @@ export const SITE = {
   heroSubtitle:
     'Free homemade birthday cakes, gifts, and handwritten cards for kids and young adults in Atlanta-area shelters.',
   mission: 'No child’s birthday should go unnoticed.',
-  missionShort: 'no child’s birthday should go unnoticed.',
   missionDetail:
     'Birthday Bundles makes sure children and young adults staying in Atlanta-area shelters are celebrated. Volunteers bake a homemade cake or cupcakes, add a small gift and a handwritten card, and deliver it all for free.',
   missionBlurb:
@@ -25,26 +25,71 @@ export const NAV_ITEMS = [
   { label: 'Contact', path: '/contact' },
 ] as const
 
+/** The number of families was reported by CBS News Atlanta in August 2026. Update it as it grows. */
+export const IMPACT_STATS = [
+  { value: '136+', label: 'Families reached across metro Atlanta' },
+  { value: 'Free', label: 'For every family' },
+  { value: 'Student-led', label: 'By local volunteers' },
+  { value: '501(c)(3)', label: 'Official nonprofit' },
+] as const
+
 export const HOW_IT_WORKS = [
   {
-    title: 'Tell us about the child',
-    description: 'Fill in the request form: who it’s for, what you’re celebrating, and anything that would make it feel like theirs.',
+    icon: 'users' as IconName,
+    title: 'Share the celebration',
+    description:
+      'Use the request form to tell us about the child, the moment, and the details that will make it feel personal.',
   },
   {
-    title: 'We bake and pack',
-    description: 'Volunteers put the bundle together around the birthday, holiday or milestone you told us about.',
+    icon: 'package' as IconName,
+    title: 'We prepare the bundle',
+    description:
+      'Birthday Bundles coordinates a celebration around the requested birthday, milestone, holiday, or just-because delivery.',
   },
   {
-    title: 'We arrange the delivery',
-    description: 'We deliver around the Atlanta area. If you’re asking for a shelter or a larger group, we’ll plan it with you directly.',
+    icon: 'truck' as IconName,
+    title: 'Delivery is coordinated',
+    description:
+      'Individual deliveries are available in the Atlanta area; shelter and larger requests are coordinated directly.',
   },
 ] as const
 
-/** Organization news from Birthday Bundles' original public site. Newest first. */
-export const UPDATES = [
-  'We delivered celebration supplies to Covenant House Georgia for the young people they serve.',
-  'A donation from KitchenAid is helping us bake more.',
-  'We’re officially a 501(c)(3), which makes donations tax-deductible.',
+export const BUNDLE_ITEMS = [
+  { icon: 'cake' as IconName, label: 'Birthday cake', description: 'A celebration cake or baked good.' },
+  { icon: 'balloon' as IconName, label: 'Decorations', description: 'Details that make the moment feel festive.' },
+  { icon: 'gift' as IconName, label: 'Small gift', description: 'A thoughtful piece for a birthday or milestone.' },
+  { icon: 'party' as IconName, label: 'Party supplies', description: 'Celebration essentials for sharing the day.' },
+] as const
+
+/**
+ * Public updates from the original Birthday Bundles site. These replace
+ * unverified individual testimonials with attributable organization news.
+ */
+export const TESTIMONIALS = [
+  {
+    quote:
+      'Birthday Bundles delivered celebration supplies to Covenant House Georgia, helping make a special day possible for the young people they serve.',
+    name: 'Covenant House Georgia delivery',
+    role: 'Community update',
+    alt: 'A box of twelve cupcakes with cream frosting and rainbow sprinkles',
+    ...imagePair(IMAGES.testimonials[0], PLACEHOLDER_IMAGES.testimonials[0]),
+  },
+  {
+    quote:
+      'Birthday Bundles is officially recognized as a 501(c)(3), so donations are tax deductible.',
+    name: 'Official nonprofit milestone',
+    role: 'Community update',
+    alt: 'Round sugar cookies cooling on parchment paper',
+    ...imagePair(IMAGES.testimonials[1], PLACEHOLDER_IMAGES.testimonials[1]),
+  },
+  {
+    quote:
+      'An in-kind KitchenAid donation helps Birthday Bundles prepare more baked goods for celebrations.',
+    name: 'A gift to the kitchen',
+    role: 'Community update',
+    alt: 'A full tray of freshly baked golden cookies',
+    ...imagePair(IMAGES.testimonials[2], PLACEHOLDER_IMAGES.testimonials[2]),
+  },
 ] as const
 
 export const PRESS = [
@@ -62,14 +107,18 @@ export const PRESS = [
 
 export const VOLUNTEER_ROLES = [
   {
-    title: 'Pack and deliver',
+    title: 'Volunteer support',
     description:
-      'Put the boxes together, help with deliveries, and lend a hand around the community.',
+      'Help assemble celebration boxes, coordinate deliveries, and support Birthday Bundles in the community.',
+    cta: 'Volunteer with us',
+    linkKey: 'volunteerForm' as const,
   },
   {
-    title: 'Bake',
+    title: 'Volunteer bakers',
     description:
-      'Make a cake, cupcakes or treats for an upcoming birthday. You’ll need a kitchen you can use.',
+      'Bake birthday cakes, cupcakes, or treats for an upcoming celebration. Kitchen access is required.',
+    cta: 'Volunteer as a baker',
+    linkKey: 'volunteerForm' as const,
   },
 ] as const
 
@@ -77,50 +126,56 @@ export const VOLUNTEER_FAQ = [
   {
     question: 'Who can volunteer?',
     answer:
-      'Anyone aged 14 or older. Tell us on the form how you’d like to help.',
+      'Birthday Bundles welcomes volunteers ages 14 and up. The volunteer form is the best place to share how you would like to help.',
   },
   {
     question: 'Do volunteer bakers need kitchen access?',
     answer:
-      'To bake, yes. The form asks you to confirm it. You don’t need one to pack boxes or deliver.',
+      'Yes. The Volunteer Baker Form asks bakers to confirm that they have access to a kitchen.',
   },
   {
     question: 'What can I help with?',
     answer:
-      'Baking cakes, cupcakes and treats, putting boxes together, or helping with deliveries.',
+      'Opportunities include baking birthday cakes, cupcakes, and treats; assembling boxes; and helping with deliveries.',
   },
   {
     question: 'How do I share my availability?',
     answer:
-      'The form asks which neighborhood you’re in and how many deliveries or celebrations you can take on each month.',
+      'The form asks about your neighborhood and how many deliveries or celebrations you can support each month.',
   },
 ] as const
 
 export const REQUEST_SERVICES = [
   {
-    title: 'Birthday bundles',
-    description: 'A birthday box made for one child living in a shelter.',
+    title: 'Birthday Bundles',
+    description: 'Personalized birthday celebration boxes for children in shelters.',
   },
   {
-    title: 'Special occasions',
-    description: 'For milestones, from a good report card to a first job.',
+    title: 'Special Occasion Deliveries',
+    description: 'Support for meaningful milestones, from school achievements to a first job.',
   },
   {
-    title: 'Holiday bundles',
-    description: 'Treats and cards for holidays.',
+    title: 'Holiday Bundles',
+    description: 'Celebration bundles for holiday moments and special occasions.',
   },
   {
-    title: 'Just because',
-    description: 'No occasion. Sometimes a kid just needs a good day.',
+    title: 'Just Because Deliveries',
+    description: 'Thoughtful deliveries for a child who deserves an unexpected moment of joy.',
   },
 ] as const
 
 export const REQUEST_GUIDANCE = {
   availability: 'All Birthday Bundles services are free and available in the Atlanta area.',
-  timing: 'Ask at least one week before the day you need it.',
+  timing: 'Please submit individual requests at least one week before the requested delivery date.',
   bulk: 'For orders for more than three recipients and shelter bulk orders, email info@birthdaybundles.org.',
-  signIn: 'You’ll need to sign in with a Google account to send the form.',
+  signIn: 'Google sign-in is required to submit the secure request form.',
 } as const
+
+export const ABOUT_VALUES = [
+  { title: 'Dignity', description: 'Every child deserves to feel celebrated.', icon: 'heart' as IconName },
+  { title: 'Community', description: 'Volunteers, donors, and partners make every delivery possible.', icon: 'community' as IconName },
+  { title: 'Joy', description: 'A birthday or milestone can become a moment of belonging.', icon: 'sparkle' as IconName },
+] as const
 
 export const TEAM_MEMBERS = [
   {
@@ -145,12 +200,13 @@ export const TEAM_MEMBERS = [
 
 /** Same order as IMAGES.gallery in images.ts. */
 const GALLERY_TEXT = [
-  { caption: 'Red velvet, ready to go', alt: 'A homemade cake with cream frosting and red velvet crumbs in an open bakery box' },
+  { caption: 'A finished red velvet cake', alt: 'A homemade red velvet cake with cream frosting on a wooden cake stand' },
   { caption: 'Frosting the cupcakes', alt: 'Pale green frosting being piped onto a tray of chocolate cupcakes' },
+  { caption: 'Cookies in the oven', alt: 'Two trays of cookies baking in a home oven' },
   { caption: 'Writing cards by hand', alt: 'A volunteer writing a card at a table beside a crate of boxed treats' },
+  { caption: 'A dozen chocolate cupcakes', alt: 'Twelve chocolate cupcakes with swirled chocolate frosting in a white box' },
   { caption: 'Boxed and ready to go', alt: 'White treat boxes with floral cards packed in a green crate for delivery' },
   { caption: 'An Easter bundle in progress', alt: 'Frosted cupcakes, treat boxes, and “Happy Easter” cards laid out on a table' },
-  { caption: 'Cookies in the oven', alt: 'Two trays of cookies baking in a home oven' },
   { caption: 'Cards, freshly printed', alt: 'A hand holding a floral “Happy Easter” card outside a FedEx Office store' },
 ] as const
 
@@ -169,12 +225,11 @@ export const CONTACT_INFO = {
   charityId: '41-4325837',
 } as const
 
-/** Founding details and reach as reported by CBS News Atlanta in August 2026. Update the number as it grows. */
+/** Founding details as reported by CBS News Atlanta (see LINKS.cbsArticle). */
 export const FOUNDER_STORY = {
   heading: 'It started with a student who loved to bake.',
   summary:
     'Reyha Raghavaraju, a high school student in Alpharetta, founded Birthday Bundles after an experience volunteering at a food distribution, turning a love of baking into birthday celebrations for families in need.',
-  reach: 'So far, we have reached more than 136 families across metro Atlanta.',
 } as const
 
 export const ORIGIN_STORY = [
@@ -195,3 +250,11 @@ export const ORIGIN_STORY = [
     body: 'Birthday Bundles is an official 501(c)(3) nonprofit, led by students in Alpharetta, GA. We have reached more than 136 families across metro Atlanta.',
   },
 ] as const
+
+export const STORY_QUOTE = {
+  text: 'Every child deserves to be celebrated.',
+  attribution: 'Birthday Bundles',
+} as const
+
+export const HERO_IMAGE = imagePair(IMAGES.hero, PLACEHOLDER_IMAGES.hero)
+export const MISSION_IMAGE = imagePair(IMAGES.mission, PLACEHOLDER_IMAGES.mission)

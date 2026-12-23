@@ -45,11 +45,15 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     <div className="fixed inset-0 z-[80] flex items-start justify-center p-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label="Site search">
       <button
         type="button"
-        className="absolute inset-0 bg-black/50"
+        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
         aria-label="Close search"
       />
-      <div className="surface relative w-full max-w-xl overflow-hidden shadow-lift">
+      <div className="birthday-search surface relative w-full max-w-xl overflow-hidden shadow-lift">
+        <div className="birthday-search-heading">
+          <p>Find your way around</p>
+          <span>Stories, ways to help, and answers are all here.</span>
+        </div>
         <div className="border-b border-ink/8 p-4 dark:border-white/10">
           <label htmlFor="site-search" className="sr-only">
             Search the site
@@ -60,7 +64,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search the site"
+            placeholder="What can we help you find?"
             className="input-field"
             autoComplete="off"
           />
@@ -68,8 +72,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         <ul className="max-h-80 overflow-y-auto p-2" role="listbox">
           {query && results.length === 0 && (
             <li className="px-4 py-6 text-center font-body text-sm text-subtle">
-              Nothing here for &ldquo;{query}&rdquo;. Try a shorter word, or{' '}
-              <button type="button" className="text-link" onClick={() => goTo('/contact')}>ask us directly</button>
+              No results for &ldquo;{query}&rdquo;
             </li>
           )}
           {results.map((result) => (
@@ -96,7 +99,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
           ))}
           {!query && (
             <li className="px-4 py-6 text-center font-body text-sm text-subtle">
-              Try “cupcakes”, “age” or “donate”.
+              Type to search site content
             </li>
           )}
         </ul>

@@ -104,7 +104,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
 
         <div className="mt-auto grid gap-3 pt-6">
           <Button as={NavLink} to="/request" onClick={onClose} className="w-full">
-            Request a bundle
+            Request a Bundle
           </Button>
           <Button as={NavLink} to="/donate" onClick={onClose} variant="outline" className="w-full">
             Donate

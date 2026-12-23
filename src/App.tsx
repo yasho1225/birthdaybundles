@@ -31,7 +31,7 @@ function ScrollManager() {
   const entry = `${key}:${pathname}`
 
   useLayoutEffect(() => {
-    // The browser restores too early, before the page has its full height.
+    // The browser restores too early, before pinned scenes have added their height.
     window.history.scrollRestoration = 'manual'
     const store = () => {
       try {
@@ -59,7 +59,7 @@ function ScrollManager() {
         if (!cancelled) window.scrollTo({ top: target, behavior: 'instant' })
       }
       if (!firstLoad) restore()
-      // Fonts change the page height, so set the position once they have loaded.
+      // Fonts and pinned scenes change the page height, so set the position once they have settled.
       if (target) {
         document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(restore)))
       }

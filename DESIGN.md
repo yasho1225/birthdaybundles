@@ -1,46 +1,57 @@
-# Design: Birthday Bundles
+# Design — Birthday Bundles
 
-Read this before changing any page. It exists so new work looks like the rest of the site.
+<!-- impeccable:design-schema 1 -->
 
-## Feel
+## Mode
 
-A student-run bakery table: real photos, plain words, bold headings. It should look like people made it, not a template.
+Persuade — earn trust and drive donate / volunteer action.
 
-## Type
+## Visual world
 
-- Headings: Anton. One weight, sentence case, never uppercase.
-- Everything else: Outfit. Create emphasis with size, weight and `--color-muted`, not with another font.
+**A birthday built by hand** — a tactile editorial system where paper, ribbon, labels, photography, and motion show a bundle becoming a celebration. The experience stays adult, trustworthy, and conversion-focused while carrying the warmth of childhood birthdays.
+
+## Typography
+
+- **Display / headings:** Anton (single weight; never faux-bold or tighten it)
+- **Body / UI:** Outfit (friendly geometric humanist)
+- **Quotes:** Fraunces italic
+- No uppercase display shouting. Sentence case headings.
 
 ## Color
 
-| Colour | Use |
-|---|---|
-| Cream `--color-cream`, tint `--color-tint` | Page background and quieter sections |
-| Blue `--color-secondary-surface` | Homepage hero only |
-| Gold `--color-accent` | Inner page headers, and the hero button |
-| Pink `--color-primary` | The main button in a section, and the closing volunteer ask |
+Keep brand palette, use with intention:
 
-Flat colour only: no gradients, glows or blurs. Small text uses `--color-primary-fg` and `--color-secondary-fg`, which pass contrast in both themes. The site opens in light mode.
+| Token | Use |
+|-------|-----|
+| Primary `#D5326B` | Primary CTAs, emphasis |
+| Secondary `#1989B9` | Trust, links, secondary actions |
+| Accent `#EAA21C` | Highlights on dark surfaces |
+| Cream `#FEF2E4` | Page canvas |
+| Ink `#1A1A1A` | Text |
+
+Color moves in deliberate chapters: cream for reflection, blue for community and trust, yellow for assembly and participation, and deep ink for the final evening-celebration CTA.
 
 ## Layout
 
-- Spacing is in steps of 8px. Tight inside a group, `--section-y` between sections.
-- Prefer uneven splits (7/5, 4/8) to equal columns. No rows of three icon cards.
-- One button per section. Anything secondary is a `.text-link`.
-- No small label above headings, no badges, no decorative numbers. Numbers are for real steps.
-- Use the group's own photos. No stock images.
+- Asymmetric editorial grids, photo-forward
+- Generous whitespace, tight internal grouping
+- No eyebrow/kicker labels above headings
+- No four-stat hero metric grids
+- SVG icon system — no emoji
+- Physical details use restrained paper, tape, tag, ribbon, and box motifs
 
 ## Motion
 
-- Buttons lift slightly on hover and press down on click.
-- Motion only shows that something changed (a question opening, a link under the pointer).
-- Native scrolling. No scroll effects, no pinned scenes, no fade-ins.
-- `prefers-reduced-motion` turns transitions off.
+- Lenis and the GSAP ticker share one synchronized frame loop
+- The hero uses masked typography, image depth, and restrained celebratory settling
+- The bundle assembly pins on desktop while real content is added to a tactile box
+- One vertical-driven horizontal journey explains referral, assembly, and delivery
+- Memory photos use layered parallax; tactile controls use small magnetic and spotlight responses
+- Mobile recomposes pinned/horizontal scenes into readable vertical stories
+- `prefers-reduced-motion` disables Lenis, pins, parallax, and hidden initial states
 
-## Words
+## Components
 
-- Write the way a student volunteer would say it out loud. Short sentences, specific things.
-- Say what happens next: "Ask at least one week before the day you need it."
-- Avoid: "meaningful", "thoughtful", "celebration essentials", "make a difference".
-- When something fails, say what to try. Don't blame the visitor.
-- Never invent quotes, numbers or claims. Facts live in `src/config/content.ts`.
+- Buttons: tactile, high-contrast, small magnetic range on selected primary actions
+- Forms: labeled inputs, inline errors, loading states
+- Cards: reserved for physical metaphors such as tags, notes, and photographs; no nested cards
