@@ -114,7 +114,7 @@ export function Home() {
         <div className="section-container-wide outcome-layout">
           <figure className="outcome-image">
             <OptimizedImage src={IMAGES.story} fallback="/images/placeholders/gallery-2.svg" alt="A homemade cake with cream frosting and red velvet crumbs in an open bakery box" />
-            <figcaption className="outcome-caption">The box is the object. Feeling remembered is the outcome.</figcaption>
+            <figcaption className="outcome-caption">Baked at home, for one child’s birthday.</figcaption>
           </figure>
           <div className="outcome-copy">
             <p className="chapter-kicker">What the bundle really holds</p>
@@ -130,8 +130,8 @@ export function Home() {
         <div className="section-container-wide">
           <div className="delivery-heading">
             <p className="chapter-kicker">How joy gets there</p>
-            <h2 id="delivery-heading">A clear path from a quiet need to a full celebration.</h2>
-            <p>Every request is handled with care. Every bundle is prepared thoughtfully. Every delivery protects a family’s dignity.</p>
+            <h2 id="delivery-heading">How to get a bundle, in three steps.</h2>
+            <p>Bundles are free. Please ask at least one week before the day you need it.</p>
           </div>
           <div className="process-rail" aria-hidden="true"><span className="process-rail-fill" /></div>
           <div className="process-accordion">

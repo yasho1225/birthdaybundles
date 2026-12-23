@@ -1220,7 +1220,6 @@
 .request-guidance > div { display: grid; grid-template-columns: 1.4rem 1fr; gap: .8rem; align-items: start; padding-top: .8rem; border-top: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent); font-size: .96rem; line-height: 1.5; }
 .request-guidance svg { margin-top: .06rem; color: var(--color-secondary-fg); }
 .request-bulk-note { position: relative; min-height: 22rem; padding: clamp(1.7rem, 3.6vw, 3.2rem); overflow: hidden; background: var(--color-secondary-surface); color: #fff; box-shadow: .95rem 1rem 0 var(--color-accent); }
-.request-bulk-note::before { position: absolute; right: -1rem; top: -4.8rem; color: rgba(255,248,237,.1); content: 'GROUP'; font: 400 clamp(5rem, 12vw, 11rem)/1.12 var(--font-heading); letter-spacing: 0; pointer-events: none; }
 .request-bulk-note > * { position: relative; z-index: 1; }
 .request-bulk-mark { display: inline-grid; width: 3.65rem; height: 3.65rem; place-items: center; border: 1px solid rgba(255,248,237,.55); border-radius: 50%; color: var(--color-accent-on-dark); font-size: .78rem; font-weight: 800; letter-spacing: .04em; }
 .request-bulk-note .request-eyebrow { margin-top: 2.9rem; color: var(--color-accent-on-dark); }
@@ -1427,7 +1426,8 @@
 .team-editorial article, .team-editorial article:nth-child(2) { grid-column: auto; margin-top: 0; }
 .gallery-shot figcaption { font-size: .94rem; }
 .gallery-shot { padding-bottom: 1rem; }
-.gallery-shot:nth-child(4) img { object-position: 50% 78%; }
+.gallery-shot:nth-child(1) img { object-position: 50% 32%; }
+.gallery-shot:nth-child(4) img { object-position: 50% 10%; }
 
 @media (hover: hover) and (pointer: fine) {
   .contact-paths-grid .contact-path-card:hover { background: var(--color-secondary-surface); color: #fff; }
@@ -1446,6 +1446,9 @@
   /* Gallery: wide and narrow photos alternate, and photos in a row share a height. */
   .gallery-shot:nth-child(4n + 1), .gallery-shot:nth-child(4n) { grid-column: span 7; }
   .gallery-shot:nth-child(4n + 2), .gallery-shot:nth-child(4n + 3) { grid-column: span 5; }
+  /* The oven photo is wide and the card-writing photo is tall, so they trade places. */
+  .gallery-shot:nth-child(3) { grid-column: span 7; }
+  .gallery-shot:nth-child(4) { grid-column: span 5; }
   .gallery-shot img { height: clamp(18rem, 30vw, 27rem); aspect-ratio: auto; }
 }
 
@@ -1543,4 +1546,12 @@
 @media (max-width: 560px) {
   .proof-grid .proof-stat { grid-column: span 3; }
   .proof-grid .proof-stat:last-child { grid-column: 1 / -1; }
+}
+
+/* Small phones: keep the logo clear of the search icon. */
+@media (max-width: 379px) {
+  .birthday-nav .font-display { font-size: .9375rem; letter-spacing: 0; }
+  .birthday-nav a img { height: 2rem; }
+  .birthday-nav a[aria-label="Birthday Bundles home"] { gap: .375rem; }
+  .birthday-nav > div { gap: .25rem; }
 }
