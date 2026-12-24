@@ -24,7 +24,7 @@ export function VolunteerTeaser() {
           <SectionHeading
             id="volunteer-teaser-heading"
             title="Join the celebration"
-            subtitle="Pack bundles, bake cakes, or deliver joy — every hour makes a child's birthday unforgettable."
+            subtitle="Pack bundles, bake cakes, write cards, or help with deliveries. Every hour makes a child's birthday unforgettable."
           />
         </ScrollReveal>
 
