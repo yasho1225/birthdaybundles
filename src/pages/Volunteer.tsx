@@ -82,8 +82,8 @@ export function Volunteer() {
             <h2 id="volunteer-form-heading">Ready to join in?</h2>
             <p>
               Complete the secure Google Form here. It asks a few practical questions so the
-              Birthday Bundles team can match you with a meaningful way to help. Not a baker? Use the same form and tell us
-              how you would like to help.
+              Birthday Bundles team can match you with a meaningful way to help. Not a baker? Use the same form. You can
+              help with deliveries or write cards.
             </p>
             <Button
               as="a"
@@ -99,7 +99,7 @@ export function Volunteer() {
           <div className="volunteer-google-form">
             <iframe
               src={LINKS.volunteerFormEmbed}
-              title="Birthday Bundles Volunteer Baker Form"
+              title="Birthday Bundles Volunteer Form"
               loading="lazy"
             />
             <p>

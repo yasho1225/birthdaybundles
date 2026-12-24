@@ -30,7 +30,7 @@ export const PAGES: PageSeo[] = [
     path: '/volunteer',
     title: `Volunteer & Bake — ${SITE.name}`,
     description:
-      'Bake birthday cakes and treats, assemble bundles, or help with deliveries for kids in Atlanta-area shelters. Volunteers ages 14 and up are welcome.',
+      'Bake birthday cakes and treats, help with deliveries, write cards, or assemble bundles for kids in Atlanta-area shelters. You don’t need to bake to help. Volunteers ages 14 and up are welcome.',
   },
   {
     path: '/contact',

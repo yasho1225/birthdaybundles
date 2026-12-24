@@ -25,9 +25,9 @@ export const NAV_ITEMS = [
   { label: 'Contact', path: '/contact' },
 ] as const
 
-/** The number of families was reported by CBS News Atlanta in August 2026. Update it as it grows. */
+/** Confirmed by Reyha in December 2026. The 290 counts shelter residents, not families. Update it as it grows. */
 export const IMPACT_STATS = [
-  { value: '136+', label: 'Families reached across metro Atlanta' },
+  { value: '290+', label: 'Shelter residents given birthday treats across three partners' },
   { value: 'Free', label: 'For every family' },
   { value: 'Student-led', label: 'By local volunteers' },
   { value: '501(c)(3)', label: 'Official nonprofit' },
@@ -109,7 +109,7 @@ export const VOLUNTEER_ROLES = [
   {
     title: 'Volunteer support',
     description:
-      'Help assemble celebration boxes, coordinate deliveries, and support Birthday Bundles in the community.',
+      'No baking needed. Help with deliveries, write handwritten cards, or assemble celebration boxes.',
     cta: 'Volunteer with us',
     linkKey: 'volunteerForm' as const,
   },
@@ -129,6 +129,11 @@ export const VOLUNTEER_FAQ = [
       'Birthday Bundles welcomes volunteers ages 14 and up. The volunteer form is the best place to share how you would like to help.',
   },
   {
+    question: 'Can I volunteer if I don’t bake?',
+    answer:
+      'Yes. Use the same volunteer form. If you don’t bake, you can help with deliveries or write cards.',
+  },
+  {
     question: 'Do volunteer bakers need kitchen access?',
     answer:
       'Yes. The volunteer form asks bakers to confirm that they have access to a kitchen.',
@@ -136,7 +141,7 @@ export const VOLUNTEER_FAQ = [
   {
     question: 'What can I help with?',
     answer:
-      'Opportunities include baking birthday cakes, cupcakes, and treats; assembling boxes; and helping with deliveries.',
+      'Opportunities include baking birthday cakes, cupcakes, and treats; writing cards; assembling boxes; and helping with deliveries.',
   },
   {
     question: 'How do I share my availability?',
@@ -186,7 +191,7 @@ export const TEAM_MEMBERS = [
   },
   {
     name: 'Saira Sharma',
-    role: 'Content Manager',
+    role: 'Social Media Manager',
     bio: '',
     ...imagePair(IMAGES.team[1], PLACEHOLDER_IMAGES.team[1]),
   },
@@ -225,11 +230,11 @@ export const CONTACT_INFO = {
   charityId: '41-4325837',
 } as const
 
-/** Founding details as reported by CBS News Atlanta (see LINKS.cbsArticle). */
+/** Founding details as reported by CBS News Atlanta (see LINKS.cbsArticle) and confirmed by Reyha in December 2026. */
 export const FOUNDER_STORY = {
   heading: 'It started with a student who loved to bake.',
   summary:
-    'Reyha Raghavaraju, a high school student in Alpharetta, founded Birthday Bundles after an experience volunteering at a food distribution, turning a love of baking into birthday celebrations for families in need.',
+    'Reyha Raghavaraju, a high school student in Alpharetta, founded Birthday Bundles after volunteering at a food distribution, turning a love of baking into birthday celebrations for families in need.',
 } as const
 
 export const ORIGIN_STORY = [
@@ -247,7 +252,7 @@ export const ORIGIN_STORY = [
   },
   {
     title: 'Where we are now',
-    body: 'Birthday Bundles is an official 501(c)(3) nonprofit, led by students in Alpharetta, GA. We have reached more than 136 families across metro Atlanta.',
+    body: 'Birthday Bundles is an official 501(c)(3) nonprofit, led by students in Alpharetta, GA. We have brought birthday treats to more than 290 shelter residents across three partners.',
   },
 ] as const
 
